@@ -46,21 +46,22 @@
 
 | 机型 | 状态 |
 | --- | --- |
-| Google Kodama **sku16** | ✅ 已实测 |
+| Google Kodama **sku16** | ✅ 已实测（AUO 面板） |
+| Google Kodama **sku32 / sku272 / sku288** | ⚠️ 已在同一份镜像内（内核 FIT 按 CBI SKU 自动选树），未逐一实机验证 |
 | 其他 Kodama SKU | ⚠️ 未测试（屏幕/触摸可能不同） |
 
 ## 下载
 
-从 GitHub Release 下载 **`lineage-23.2-kukui-20261121.zip`**（约 1.1 GB，zip 内含完整刷机镜像和全部文件）。
+从 GitHub Release **[`kodama-20261129`](https://github.com/nnnnnnnnnnnnate/kodama-lineageos/releases/tag/kodama-20261129)** 下载 **`Kukui-Kodama-LineageOS.zip`**（约 1.02 GB，zip 内含完整刷机镜像和校验文件）。
 
 校验值：
 
 ```
-zip  SHA-256: 0c84813160043815549a32753aee26ddcdcef4f2390628c34a2c145a57936fab
-img  SHA-256: d839a00c1888a4e05c928a6a4390abaa21c6538097fa7d29a1d46f567010d884
+zip  SHA-256: c5d33e9735346601a8a97f6a3066fa816e4428c3ba46b55b447929d242233a6a
+img  SHA-256: 4c4f523bd4369b5d13b2be69b87aa183075d9871cfdb7ae185521028dd7365ac
 ```
 
-（img 在 zip 内，11.8 GB；解压后可 `sha256sum -c kodama-release/SHA256SUMS.txt` 校验全部文件。）
+（img 在 zip 内，9.27 GB，名为 `lineage-23.2-kodama-4sku-20261129.img`；解压后可 `sha256sum -c lineage-23.2-kodama-4sku-20261129.img.sha256` 校验。）
 
 ## 刷机方法
 
@@ -95,12 +96,15 @@ img  SHA-256: d839a00c1888a4e05c928a6a4390abaa21c6538097fa7d29a1d46f567010d884
 
 | 问题 | 说明 |
 | --- | --- |
-| 相机 | ❌ 设备树无摄像头节点，系统报告 0 个相机设备 |
-| **3.5 mm 耳机孔** | ❌ 暂不支持 |
-| USB-C 只能作主机（host） | ❌ 不能有线 adb / MTP，调试和传文件请用无线 adb |
+| 相机 | ❌ 设备树无摄像头节点，系统报告 0 个相机设备（相机移植进行中） |
+| **3.5 mm 耳机孔** | ❌ 暂不支持自动路由（手动 `tinymix` 可用） |
+| **USB-C 有线 adb** | ❌ 物理层无法实现（该口在启动时固定为 host），不能有线 adb / MTP，调试与传文件请用**无线 adb** |
+| **视频输出（外接显示）** | ⚠️ 仍未测试，不保证可用 |
 | 无 RTC | 每次开机时间先回到构建时间，联网后自动校准（中文系统自动用国内 NTP） |
 | SELinux | permissive 模式 |
-| 外接显示 | 未实现 |
+| 其他 Kodama SKU | ⚠️ 未逐一验证 |
+
+> 端侧功能其余均正常，但仍需要更多真机验证。遇到问题请[开 issue](https://github.com/nnnnnnnnnnnnate/kodama-lineageos/issues)，附上机型 SKU、刷机方式（U 盘 / eMMC）与复现步骤。
 
 ## 无线调试 / 传文件
 
