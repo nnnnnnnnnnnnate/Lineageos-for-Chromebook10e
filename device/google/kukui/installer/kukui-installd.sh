@@ -104,6 +104,38 @@ mount_payload() {
         uevent=$(cat "/sys/class/block/$name/uevent" 2>/dev/null || true)
         case "$uevent" in
             *PARTNAME=pmOS_boot*)
+                # The payload partition may already be mounted by vold
+                # (fstab voldmanaged=usb:auto) as /mnt/media_rw/<uuid>, or
+                # inside another process's mount namespace. Re-mounting the
+                # same superblock from a different SELinux domain is
+                # rejected ("Same superblock, different security
+                # settings"), so reuse any existing mount identified by
+                # major:minor before trying a fresh mount.
+                dev_id=$(cat "/sys/class/block/$name/dev" 2>/dev/null || true)
+                if [ -n "$dev_id" ]; then
+                    vmount=$(awk -v id="$dev_id" '$3 == id {print $5; exit}' /proc/self/mountinfo 2>/dev/null)
+                    if [ -n "$vmount" ] && [ -f "$vmount/kukui-install/android.kpart" ]; then
+                        log "reusing existing mount $vmount for $name ($dev_id)"
+                        mkdir -p "$PAYLOAD"
+                        if mount --bind "$vmount" "$PAYLOAD" 2>/dev/null; then
+                            return 0
+                        fi
+                        PAYLOAD="$vmount"
+                        return 0
+                    fi
+                fi
+                for pid_dir in /proc/[0-9]*; do
+                    pid=${pid_dir#/proc/}
+                    case "$pid" in *[!0-9]*) continue ;; esac
+                    appmp=$(grep " /dev/block/$name " "$pid_dir/mounts" 2>/dev/null | head -n 1 | cut -d' ' -f2)
+                    [ -n "$appmp" ] || continue
+                    cand="/proc/$pid/root$appmp"
+                    if [ -f "$cand/kukui-install/android.kpart" ]; then
+                        log "payload visible via pid $pid namespace: $cand"
+                        PAYLOAD="$cand"
+                        return 0
+                    fi
+                done
                 mount -t ext4 -o rw "/dev/block/$name" "$PAYLOAD" || \
                     mount -t ext4 "/dev/block/$name" "$PAYLOAD" || \
                     fail mount_pmos_boot_failed

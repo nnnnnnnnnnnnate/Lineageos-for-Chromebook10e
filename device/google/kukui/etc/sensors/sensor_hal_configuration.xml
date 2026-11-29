@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <!--
-     Krane lid sensors, already in the landscape frame that
+     Kukui / Kodama lid sensors, already in the landscape frame that
      ro.surface_flinger.primary_display_orientation=ORIENTATION_270 presents
      as ROTATION_0. The postmarketOS matrix (x=y, y=-x, z=-z) is for a
      desktop that rotates the panel itself. Applying it here reports

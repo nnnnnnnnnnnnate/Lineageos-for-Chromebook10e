@@ -4,8 +4,8 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- Krane has no fixed nav keys. The keyboard cover is optional, so the
-         on-screen bar stays available and Settings can switch it to gestures. -->
+    <!-- Kodama/Kukui has no fixed nav keys. The keyboard cover is optional, so
+         the on-screen bar stays available and Settings can switch it to gestures. -->
     <bool name="config_showNavigationBar">true</bool>
 
     <!-- The dock is a full keyboard plus a touchpad. Android 16 already
@@ -21,41 +21,18 @@
          only when that setting is first created. -->
     <bool name="config_lidControlsSleep">true</bool>
 
-    <!-- Adaptive brightness from the EC ambient light sensor (cros-ec-light,
-         lux, read by the sensors sub-HAL). A room lamp reads about 20 lux.
-         Levels are lux thresholds; the backlight values (0-255) have one
-         more entry than the levels. The user's slider corrections train the
-         curve on top of this. -->
-    <bool name="config_automatic_brightness_available">true</bool>
-    <integer-array name="config_autoBrightnessLevels">
-        <item>2</item>
-        <item>5</item>
-        <item>10</item>
-        <item>20</item>
-        <item>40</item>
-        <item>80</item>
-        <item>150</item>
-        <item>300</item>
-        <item>600</item>
-        <item>1200</item>
-        <item>2500</item>
-        <item>5000</item>
-    </integer-array>
-    <integer-array name="config_autoBrightnessLcdBacklightValues">
-        <item>10</item>
-        <item>18</item>
-        <item>28</item>
-        <item>40</item>
-        <item>55</item>
-        <item>72</item>
-        <item>92</item>
-        <item>115</item>
-        <item>140</item>
-        <item>170</item>
-        <item>205</item>
-        <item>235</item>
-        <item>255</item>
-    </integer-array>
+    <!-- Kodama hardware has no ambient light sensor (ChromeOS 16836.33.0
+         chromeos-config: has-lid-light-sensor=False, has-ambient-light-sensor=0).
+         Keep automatic brightness disabled so the framework does not query a
+         non-existent light sensor. -->
+    <bool name="config_automatic_brightness_available">false</bool>
+
+    <!-- Kodama uses TS3A227E + MT6358 audio jack detection reported via Linux
+         input event device "mt8183_mt6358_ts3a227_max98357 Headset Jack"
+         (SW_HEADPHONE_INSERT / SW_MICROPHONE_INSERT from snd_soc_card_jack_new
+         + ts3a227e_enable_jack_detect). Enable dev input event monitoring so
+         Android AudioPolicyManager receives headset plug/unplug events. -->
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
 
     <!-- The wallpaper is shown zoomed in by this factor and zooms out with
          the shade and recents. The display planes cannot scale, so at 1.10

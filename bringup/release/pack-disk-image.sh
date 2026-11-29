@@ -7,15 +7,29 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 IMAGES="${1:?need the images directory}"
 OUTDIR="${2:?need the output directory}"
-HOST_BIN="${HOST_BIN:-/run/media/alpha/YMTC/lineage-23.2/out/host/linux-x86/bin}"
-SGDISK="${SGDISK:-$HOST_BIN/sgdisk}"
-MKE2FS="${MKE2FS:-$HOST_BIN/mke2fs}"
-MAKE_F2FS="${MAKE_F2FS:-$HOST_BIN/make_f2fs}"
+if [[ -z "${HOST_BIN:-}" ]]; then
+    if [[ -n "${ANDROID_BUILD_TOP:-}" && -d "$ANDROID_BUILD_TOP/out/host/linux-x86/bin" ]]; then
+        HOST_BIN="$ANDROID_BUILD_TOP/out/host/linux-x86/bin"
+    else
+        HOST_BIN=""
+    fi
+fi
+resolve_tool() {
+    local name="$1"
+    if [[ -n "$HOST_BIN" && -x "$HOST_BIN/$name" ]]; then
+        printf '%s\n' "$HOST_BIN/$name"
+    else
+        command -v "$name" || true
+    fi
+}
+SGDISK="${SGDISK:-$(resolve_tool sgdisk)}"
+MKE2FS="${MKE2FS:-$(resolve_tool mke2fs)}"
+MAKE_F2FS="${MAKE_F2FS:-$(resolve_tool make_f2fs)}"
 DATE_TAG="${DATE_TAG:-$(date +%Y%m%d)}"
 NAME="${IMG_BASENAME:-lineage-23.2-kukui-${DATE_TAG}}"
 
 for tool in "$SGDISK" "$MKE2FS" "$MAKE_F2FS"; do
-    [[ -x "$tool" ]] || { echo "missing $tool" >&2; exit 1; }
+    [[ -n "$tool" && -x "$tool" ]] || { echo "missing host tool ($tool); set HOST_BIN or ANDROID_BUILD_TOP" >&2; exit 1; }
 done
 [[ -f "$IMAGES/MANIFEST" ]] || { echo "no MANIFEST in $IMAGES" >&2; exit 1; }
 

@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Rear camera (OV5695) for Kodama sku16 (AUO panel) and sku32 (BOE panel).
+ * Verified against ChromeOS 16836.33.0 fdt-6.dtb (sku16) and fdt-9.dtb (sku32).
+ */
+#include "mt8183-kukui-kodama-common.dtsi"
+
+&{/soc/i2c@11009000} {
+	sensor_main@36 {
+		compatible = "ovti,ov5695";
+		reg = <0x36>;
+		clocks = <TOPCK 4>, <TOPCK 100>;	/* CLK_TOP_MUX_CAMTG, CLK_TOP_UNIVP_192M_D8 */
+		clock-names = "xvclk", "freq_mux";
+		assigned-clocks = <TOPCK 4>, <TOPCK 100>;
+		assigned-clock-parents = <TOPCK 100>;
+		assigned-clock-rates = <0>, <24000000>;
+		reset-gpios = <PIO 111 1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&{/soc/pinctrl@10005000/cam0-pins}>;
+		avdd-supply = <REG(ldo_vcama2)>;
+		dvdd-supply = <REG(ldo_vcamd)>;
+		dovdd-supply = <REG(ldo_vcamio)>;
+		lens-focus = <&{/soc/i2c@11009000/lens@c}>;
+
+		port {
+			ov5695_ep: endpoint {
+				remote-endpoint = <&seninf_in0_ep>;
+				clock-noncontinuous;
+				data-lanes = <1 3>;
+				link-frequencies = /bits/ 64 <420000000>;
+			};
+		};
+	};
+};
+
+&seninf_in0_ep {
+	remote-endpoint = <&ov5695_ep>;
+};

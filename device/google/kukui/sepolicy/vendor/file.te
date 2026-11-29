@@ -1,3 +1,2 @@
 type sysfs_v4l, fs_type, sysfs_type;
-type vendor_sysfs_stylus_battery, fs_type, sysfs_type;
 type vendor_sysfs_gpu_devfreq, fs_type, sysfs_type;

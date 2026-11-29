@@ -1,20 +1,14 @@
-# Krane sysfs paths. The mainline policy labels the /class/* symlinks, but
+# Kukui / Kodama sysfs paths. The mainline policy labels the /class/* symlinks, but
 # the HALs open the real /devices/... paths, which stayed plain sysfs.
 
 # Battery behind the EC I2C tunnel and the USB-PD charger (health HAL)
 genfscon sysfs /devices/platform/soc/11012000.spi/spi_master/spi2/spi2.0/11012000.spi:cros-ec@0:i2c-tunnel/i2c-12/12-000b/power_supply u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc/11012000.spi/spi_master/spi2/spi2.0/cros-ec-dev.1.auto/cros-usbpd-charger.9.auto/power_supply u:object_r:sysfs_batteryinfo:s0
 
-# Stylus battery that the Goodix touch controller reports (sku176 0E31,
-# sku0 0E30). InputManager in system_server reads it, and platform
-# domains must not read sysfs_batteryinfo.
-genfscon sysfs /devices/platform/soc/11007000.i2c/i2c-0/0-005d/0018:27C6:0E31.0001/power_supply u:object_r:vendor_sysfs_stylus_battery:s0
-genfscon sysfs /devices/platform/soc/11007000.i2c/i2c-0/0-005d/0018:27C6:0E30.0001/power_supply u:object_r:vendor_sysfs_stylus_battery:s0
-
 # Panel backlight (light HAL)
 genfscon sysfs /devices/platform/backlight_lcd0/backlight u:object_r:vendor_sysfs_backlight:s0
 
-# EC sensors: accelerometer, gyroscope, light (sensor HAL)
+# EC sensors: accelerometer, gyroscope (sensor HAL; Kodama has no EC light sensor)
 genfscon sysfs /devices/platform/soc/11012000.spi/spi_master/spi2/spi2.0/cros-ec-dev.1.auto/cros-ec-sensorhub.2.auto u:object_r:vendor_sysfs_iio:s0
 
 # Wi-Fi interface attributes (netd sets the MTU)
@@ -32,8 +26,6 @@ genfscon sysfs /devices/platform/soc/11012000.spi/spi_master/spi2/spi2.0/wakeup 
 genfscon sysfs /devices/platform/soc/11012000.spi/spi_master/spi2/spi2.0/11012000.spi:cros-ec@0:cbas/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11012000.spi/spi_master/spi2/spi2.0/11012000.spi:cros-ec@0:keyboard-controller/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11012000.spi/spi_master/spi2/spi2.0/11012000.spi:cros-ec@0:i2c-tunnel/i2c-12/12-000b/power_supply/sbs-12-000b/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/11007000.i2c/i2c-0/0-005d/0018:27C6:0E31.0001/power_supply/hid-0018:27C6:0E31.0001-battery/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/11007000.i2c/i2c-0/0-005d/0018:27C6:0E30.0001/power_supply/hid-0018:27C6:0E30.0001-battery/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/1000d000.pwrap/1000d000.pwrap:pmic/mt6358-rtc/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/1000d000.pwrap/1000d000.pwrap:pmic/mt6358-rtc/rtc/rtc0/alarmtimer u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11201000.usb/wakeup u:object_r:sysfs_wakeup:s0

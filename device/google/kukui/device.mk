@@ -56,7 +56,6 @@ PRODUCT_PACKAGES += \
     KukuiInstall \
     kukui-installd \
     KukuiUsbSuspend \
-    ReSukiSU \
     android.hardware.sensors-service.multihal \
     android.hardware.sensors@2.1-kukui-subhal \
     android.hardware.camera.provider-service.lineage \
@@ -65,15 +64,6 @@ PRODUCT_PACKAGES += \
     libcamera-base \
     ipa_soft_simple \
     libcamera_soft_ipa_proxy
-
-# The manager manifest sets extractNativeLibs, and this import does not
-# install the embedded JNI libs. The linker looks next to the apk.
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/resukisu/lib/arm64/libkernelsu.so:$(TARGET_COPY_OUT_SYSTEM_EXT)/app/ReSukiSU/lib/arm64/libkernelsu.so \
-    $(LOCAL_PATH)/resukisu/lib/arm64/libksud.so:$(TARGET_COPY_OUT_SYSTEM_EXT)/app/ReSukiSU/lib/arm64/libksud.so \
-    $(LOCAL_PATH)/resukisu/lib/arm64/libadbroot.so:$(TARGET_COPY_OUT_SYSTEM_EXT)/app/ReSukiSU/lib/arm64/libadbroot.so \
-    $(LOCAL_PATH)/resukisu/lib/arm64/libandroidx.graphics.path.so:$(TARGET_COPY_OUT_SYSTEM_EXT)/app/ReSukiSU/lib/arm64/libandroidx.graphics.path.so \
-    $(LOCAL_PATH)/resukisu/lib/arm64/libdatastore_shared_counter.so:$(TARGET_COPY_OUT_SYSTEM_EXT)/app/ReSukiSU/lib/arm64/libdatastore_shared_counter.so
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/etc/permissions/android.software.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.xml \
@@ -88,13 +78,10 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.vulkan.version-1_0_3.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version.xml \
     frameworks/native/data/etc/android.hardware.vulkan.level-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.level.xml \
     frameworks/native/data/etc/android.hardware.vulkan.compute-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.compute.xml \
-    $(LOCAL_PATH)/idc/hid-over-i2c_27C6_0E30.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/hid-over-i2c_27C6_0E30.idc \
-    $(LOCAL_PATH)/idc/hid-over-i2c_27C6_0E30_Stylus.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/hid-over-i2c_27C6_0E30_Stylus.idc \
-    $(LOCAL_PATH)/idc/hid-over-i2c_27C6_0E31.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/hid-over-i2c_27C6_0E31.idc \
-    $(LOCAL_PATH)/idc/hid-over-i2c_27C6_0E31_Stylus.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/hid-over-i2c_27C6_0E31_Stylus.idc \
     $(LOCAL_PATH)/idc/hid-over-i2c_04F3_2ABE.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/hid-over-i2c_04F3_2ABE.idc \
     $(LOCAL_PATH)/idc/hid-over-i2c_04F3_2ABE_Stylus.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/hid-over-i2c_04F3_2ABE_Stylus.idc \
-    $(LOCAL_PATH)/keylayout/Vendor_18d1_Product_503c.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Vendor_18d1_Product_503c.kl \
+    $(LOCAL_PATH)/idc/hid-over-i2c_04F3_2ABF.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/hid-over-i2c_04F3_2ABF.idc \
+    $(LOCAL_PATH)/idc/hid-over-i2c_04F3_2ABF_Stylus.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/hid-over-i2c_04F3_2ABF_Stylus.idc \
     $(LOCAL_PATH)/keylayout/Vendor_18d1_Product_503d.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Vendor_18d1_Product_503d.kl \
     $(LOCAL_PATH)/fstab.kukui:$(TARGET_COPY_OUT_RAMDISK)/fstab.kukui \
     $(LOCAL_PATH)/fstab.kukui:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.kukui \
@@ -119,7 +106,8 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.camera.front.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.front.xml \
     $(LOCAL_PATH)/etc/libcamera/configuration.yaml:$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/configuration.yaml \
     $(LOCAL_PATH)/etc/libcamera/camera_hal.yaml:$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/camera_hal.yaml \
-    $(LOCAL_PATH)/etc/libcamera/ipa/simple/ov8856.yaml:$(TARGET_COPY_OUT_VENDOR)/share/libcamera/ipa/simple/ov8856.yaml \
+    $(LOCAL_PATH)/etc/libcamera/ipa/simple/ov5695.yaml:$(TARGET_COPY_OUT_VENDOR)/share/libcamera/ipa/simple/ov5695.yaml \
+    $(LOCAL_PATH)/etc/libcamera/ipa/simple/gc5035.yaml:$(TARGET_COPY_OUT_VENDOR)/share/libcamera/ipa/simple/gc5035.yaml \
     $(LOCAL_PATH)/etc/libcamera/ipa/simple/ov02a10.yaml:$(TARGET_COPY_OUT_VENDOR)/share/libcamera/ipa/simple/ov02a10.yaml \
     $(LOCAL_PATH)/etc/libcamera/ipa/simple/uncalibrated.yaml:$(TARGET_COPY_OUT_VENDOR)/share/libcamera/ipa/simple/uncalibrated.yaml \
     $(LOCAL_PATH)/modules/rfkill.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/rfkill.ko \
@@ -145,7 +133,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/modules/industrialio-triggered-buffer.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/industrialio-triggered-buffer.ko \
     $(LOCAL_PATH)/modules/cros-ec-sensors-core.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/cros-ec-sensors-core.ko \
     $(LOCAL_PATH)/modules/cros_ec_sensors.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/cros_ec_sensors.ko \
-    $(LOCAL_PATH)/modules/cros_ec_light_prox.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/cros_ec_light_prox.ko \
     $(LOCAL_PATH)/modules/mtk_wdt.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/mtk_wdt.ko \
     $(LOCAL_PATH)/modules/mc.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/mc.ko \
     $(LOCAL_PATH)/modules/mtk_scp_ipi.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/mtk_scp_ipi.ko \
@@ -162,7 +149,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/modules/mtk-seninf.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/mtk-seninf.ko \
     $(LOCAL_PATH)/modules/mtk-camsv.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/mtk-camsv.ko \
     $(LOCAL_PATH)/modules/dw9768.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/dw9768.ko \
-    $(LOCAL_PATH)/modules/ov8856.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/ov8856.ko \
+    $(LOCAL_PATH)/modules/ov5695.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/ov5695.ko \
+    $(LOCAL_PATH)/modules/gc5035.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/gc5035.ko \
     $(LOCAL_PATH)/modules/ov02a10.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/ov02a10.ko \
     $(LOCAL_PATH)/modules/videobuf2-v4l2.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/videobuf2-v4l2.ko \
     $(LOCAL_PATH)/modules/v4l2-mem2mem.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/v4l2-mem2mem.ko \
@@ -189,10 +177,14 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/modules/rtc-mt6397.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/rtc-mt6397.ko \
     $(LOCAL_PATH)/modules/tpm_tis_core.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/tpm_tis_core.ko \
     $(LOCAL_PATH)/modules/tpm_tis_spi.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/tpm_tis_spi.ko \
+    $(LOCAL_PATH)/modules/typec.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/typec.ko \
     $(LOCAL_PATH)/modules/cros-ec-typec.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/cros-ec-typec.ko \
     $(LOCAL_PATH)/modules/coreboot_table.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/coreboot_table.ko \
     $(LOCAL_PATH)/modules/vpd-sysfs.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/vpd-sysfs.ko \
     $(LOCAL_PATH)/modules/tun.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/tun.ko \
+    $(LOCAL_PATH)/modules/usb-storage.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/usb-storage.ko \
+    $(LOCAL_PATH)/modules/uas.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/uas.ko \
+    $(LOCAL_PATH)/modules/ntfs3.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/ntfs3.ko \
     $(LOCAL_PATH)/etc/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
@@ -205,7 +197,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/etc/sensors/sensor_hal_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/sensor_hal_configuration.xml \
     frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
     frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.gyroscope.xml \
-    frameworks/native/data/etc/android.hardware.sensor.light.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.light.xml \
     $(LOCAL_PATH)/modules/modules.load:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/modules.load \
     $(LOCAL_PATH)/modules/modules.dep:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/modules.dep \
     $(LOCAL_PATH)/modules/modules.alias:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/modules.alias \

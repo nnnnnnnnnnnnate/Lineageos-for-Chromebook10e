@@ -13,10 +13,10 @@
 # limitations under the License.
 
 #
-# Hammer keyboard on the Krane dock, USB 18d1:503c. This replaces Generic.kl
-# for that id, so the rest of the file stays the generic map. The printed
-# top row is the ChromeOS action row, not F1-F10. A layout cannot also keep
-# Search+top-row as the function keys.
+# Magnemite detachable keyboard on Kodama (Lenovo Chromebook 10e), USB 18d1:503d.
+# This replaces Generic.kl for that id, so the rest of the file stays the
+# generic map. The printed top row is the ChromeOS action row, not F1-F10.
+# A layout cannot also keep Search+top-row as the function keys.
 #
 # Generic key layout file for full alphabetic US English PC style external keyboards.
 #

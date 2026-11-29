@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: CC0-1.0
+# libcamera soft-ISP tuning for ov5695 on MT8183 kodama (sku16/sku32).
+# Uncalibrated base derived from Kukui ov8856/ov02a10 soft-ISP profile
+# (0.7.1 soft-ISP AGC targets fixed mid-grey; scaled identity CCM 0.7 avoids clipping).
+%YAML 1.1
+---
+version: 1
+algorithms:
+  - BlackLevel:
+  - Awb:
+  - Ccm:
+      ccms:
+        - ct: 6500
+          ccm: [ 0.7, 0, 0,
+                 0, 0.7, 0,
+                 0, 0, 0.7 ]
+  - Adjust:
+      saturation: 1.8
+  - Agc:
+...

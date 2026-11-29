@@ -31,25 +31,37 @@ require_token() {
     }
 }
 
-# A Krane FIT carries both Krane panels and Kodama sku16. depthcharge
-# picks the configuration whose DTB compatible matches the board. A FIT
-# with neither Krane name is a single-board image and is not checked.
+# Verify multi-SKU FIT configurations.
+# - Krane FIT carries Krane sku176, Krane sku0, and Kodama sku16.
+# - Kodama 4-SKU FIT carries sku16, sku32, sku272, sku288 and matching compatible strings.
 require_skus() {
-    local fit listed name
+    local fit listed name s
     fit=$(mktemp)
     futility vbutil_kernel --get-vmlinuz "$1" --vmlinuz-out "$fit"
     listed=$(dumpimage -l "$fit")
-    if ! grep -q 'mt8183-kukui-krane-' <<<"$listed"; then
-        rm -f "$fit"
-        return 0
+    if grep -q 'mt8183-kukui-krane-' <<<"$listed"; then
+        for name in mt8183-kukui-krane-sku176 mt8183-kukui-krane-sku0 mt8183-kukui-kodama-sku16; do
+            grep -q "${name}\$" <<<"$listed" || {
+                echo "$1 has no $name configuration" >&2
+                rm -f "$fit"
+                exit 1
+            }
+        done
+    elif grep -q 'mt8183-kukui-kodama-' <<<"$listed"; then
+        for s in sku16 sku32 sku272 sku288; do
+            name="mt8183-kukui-kodama-$s"
+            grep -q "${name}\$" <<<"$listed" || {
+                echo "$1 is missing Kodama $name configuration (all 4 SKUs required)" >&2
+                rm -f "$fit"
+                exit 1
+            }
+            grep -q -a -F -- "google,kodama-$s" "$fit" || {
+                echo "$1 is missing compatible google,kodama-$s" >&2
+                rm -f "$fit"
+                exit 1
+            }
+        done
     fi
-    for name in mt8183-kukui-krane-sku176 mt8183-kukui-krane-sku0 mt8183-kukui-kodama-sku16; do
-        grep -q "${name}\$" <<<"$listed" || {
-            echo "$1 has no $name configuration" >&2
-            rm -f "$fit"
-            exit 1
-        }
-    done
     rm -f "$fit"
 }
 

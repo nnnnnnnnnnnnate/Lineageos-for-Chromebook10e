@@ -1,9 +1,11 @@
 CONFIG_MTK_CAMSV=m
 CONFIG_MTK_SENINF30=m
-CONFIG_VIDEO_OV8856=m
+# Kodama rear sensors across all 4 SKUs: OV5695 (sku16/32) & GC5035 (sku272/288)
+CONFIG_VIDEO_OV5695=m
+CONFIG_VIDEO_GC5035=m
 CONFIG_VIDEO_OV02A10=m
 CONFIG_VIDEO_DW9768=m
 CONFIG_PHY_MTK_MIPI_CSI_0_5=m
-# libcamera allocates from /dev/dma_heap/system. The reserved heap is too
-# small. Codec2 software decoders use the same node.
+# libcamera soft-ISP and the camera HAL allocate from /dev/dma_heap/system.
+# Without CMA fallback, system heap is the sole source of dmabufs.
 CONFIG_DMABUF_HEAPS_SYSTEM=y

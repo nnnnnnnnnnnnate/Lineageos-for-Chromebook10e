@@ -7,6 +7,7 @@ ath10k_core.ko
 ath10k_sdio.ko
 sbs-battery.ko
 cros_usbpd-charger.ko
+typec.ko
 cros-ec-typec.ko
 ecc.ko
 ecdh_generic.ko
@@ -22,7 +23,6 @@ kfifo_buf.ko
 industrialio-triggered-buffer.ko
 cros-ec-sensors-core.ko
 cros_ec_sensors.ko
-cros_ec_light_prox.ko
 mtk_wdt.ko
 mc.ko
 snd-soc-mtk-common.ko
@@ -53,7 +53,8 @@ phy-mtk-mipi-csi-0-5.ko
 mtk-seninf.ko
 mtk-camsv.ko
 dw9768.ko
-ov8856.ko
+ov5695.ko
+gc5035.ko
 ov02a10.ko
 v4l2-mem2mem.ko
 v4l2-h264.ko

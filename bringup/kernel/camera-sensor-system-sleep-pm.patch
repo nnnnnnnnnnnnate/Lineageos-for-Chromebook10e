@@ -1,18 +1,35 @@
-Subject: [PATCH] media: ov8856, ov02a10: add system sleep PM ops
+Subject: [PATCH] media: ov5695, ov8856, ov02a10: add system sleep PM ops
 
-Both drivers only have runtime PM callbacks. The 6.18 PM core treats a
-device without system sleep callbacks as "no PM callbacks", turns on
-smart suspend for it, and device_resume_noirq() sets it RPM_ACTIVE
-without calling runtime_resume. The runtime suspend that follows then
-turns off clocks and regulators that were never on: "camtg_sel already
-disabled" and "unbalanced disables for vcamd/vcn18" after every
-resume. dw9768 already uses pm_runtime_force_suspend/resume and is
-not affected; do the same here.
+Upstream ov5695/ov8856/ov02a10 only define runtime PM callbacks. The 6.18 PM
+core treats a device without system sleep callbacks as "no PM callbacks",
+turns on smart suspend for it, and device_resume_noirq() sets it RPM_ACTIVE
+without calling runtime_resume. The runtime suspend that follows then turns
+off clocks and regulators that were never on ("camtg_sel already disabled"
+and "unbalanced disables for vcamd/vcn18") after every resume. dw9768 and
+gc5035 already use pm_runtime_force_suspend/resume; do the same here.
 
+Patch context verified against upstream linux-6.18.y.
+
+diff --git a/drivers/media/i2c/ov5695.c b/drivers/media/i2c/ov5695.c
+--- a/drivers/media/i2c/ov5695.c
++++ b/drivers/media/i2c/ov5695.c
+@@ -1052,10 +1052,12 @@ static int ov5695_get_fmt(struct v4l2_subdev *sd,
+ 	mutex_unlock(&ov5695->mutex);
+ 	/* No crop or compose */
+ 
+ 	return 0;
+ }
+ 
+ static const struct dev_pm_ops ov5695_pm_ops = {
++	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend,
++				pm_runtime_force_resume)
+ 	SET_RUNTIME_PM_OPS(ov5695_runtime_suspend,
+ 			   ov5695_runtime_resume, NULL)
+ };
 diff --git a/drivers/media/i2c/ov8856.c b/drivers/media/i2c/ov8856.c
 --- a/drivers/media/i2c/ov8856.c
 +++ b/drivers/media/i2c/ov8856.c
-@@ -2465,6 +2465,8 @@
+@@ -2439,6 +2439,8 @@ probe_power_off:
  }
  
  static const struct dev_pm_ops ov8856_pm_ops = {
@@ -24,7 +41,7 @@ diff --git a/drivers/media/i2c/ov8856.c b/drivers/media/i2c/ov8856.c
 diff --git a/drivers/media/i2c/ov02a10.c b/drivers/media/i2c/ov02a10.c
 --- a/drivers/media/i2c/ov02a10.c
 +++ b/drivers/media/i2c/ov02a10.c
-@@ -570,6 +570,8 @@
+@@ -569,6 +569,8 @@ unlock_and_return:
  }
  
  static const struct dev_pm_ops ov02a10_pm_ops = {

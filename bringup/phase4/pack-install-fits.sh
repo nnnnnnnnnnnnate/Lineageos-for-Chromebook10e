@@ -7,15 +7,21 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 OUT="${1:?need a directory for the payloads}"
 KEEP="${2:?need kukui-keep-emmc}"
 MENU="${3:?need kukui-menu}"
-MOD="$ROOT/device/google/kukui/prebuilt/6.18.28-mt81-kukui2"
-DEVKEYS=/usr/share/vboot/devkeys
+MOD="${KUKUI_RAMDISK_MODS:-$ROOT/device/google/kukui/prebuilt/6.18.28-mt81-kukui2}"
+DEVKEYS="${DEVKEYS:-/usr/share/vboot/devkeys}"
 # FIT that supplies the shared kernel and ramdisk. The board DTB is
 # replaced below, so this only has to match the kernel build.
 KERNEL_FIT="${KUKUI_KERNEL_FIT:-$ROOT/work/phase4/kernel.kpart.camera}"
 # Optional postmarketOS FIT for the legacy kexec/Linux payload (Krane only).
 PMOS="${KUKUI_PMOS_FIT:-$ROOT/work/phase1/pmos-vmlinuz.kpart}"
+# Kodama 4-SKU directory mode: pass KODAMA_DTB_DIR containing
+# dtbs-otg/mt8183-kukui-kodama-sku{16,32,272,288}.dtb (and optionally
+# dtbs-host/...). Packs ALL 4 SKUs into android.kpart & menu.kpart.
+KODAMA_DTB_DIR="${KODAMA_DTB_DIR:-}"
 
-if [[ -n "${KUKUI_DTB:-}" && -z "${KUKUI_BOARD:-}" ]]; then
+if [[ -n "$KODAMA_DTB_DIR" ]]; then
+    BOARD="${KUKUI_BOARD:-kodama}"
+elif [[ -n "${KUKUI_DTB:-}" && -z "${KUKUI_BOARD:-}" ]]; then
     BOARD="$(basename "$KUKUI_DTB" .dtb)"
 else
     BOARD="${KUKUI_BOARD:-krane}"
@@ -60,13 +66,40 @@ dumpimage -T flat_dt -p "$(fit_index "$fit" "Type:[[:space:]]+RAMDisk")" \
     -o "$work/ramdisk.gz" "$fit"
 lzma -dc "$work/kernel.lzma" > "$work/Image"
 
-if [[ -n "$DTB" ]]; then
+if [[ -n "$KODAMA_DTB_DIR" ]]; then
+    if [[ -d "$KODAMA_DTB_DIR/dtbs-otg" ]]; then
+        OTG_DIR="$KODAMA_DTB_DIR/dtbs-otg"
+        HOST_DIR="${KODAMA_MENU_DTB_DIR:-$KODAMA_DTB_DIR/dtbs-host}"
+    else
+        OTG_DIR="$KODAMA_DTB_DIR"
+        HOST_DIR="${KODAMA_MENU_DTB_DIR:-$KODAMA_DTB_DIR}"
+    fi
+    for s in sku16 sku32 sku272 sku288; do
+        [[ -f "$OTG_DIR/mt8183-kukui-kodama-$s.dtb" ]] || { echo "missing $OTG_DIR/mt8183-kukui-kodama-$s.dtb" >&2; exit 1; }
+        [[ -f "$HOST_DIR/mt8183-kukui-kodama-$s.dtb" ]] || { echo "missing $HOST_DIR/mt8183-kukui-kodama-$s.dtb" >&2; exit 1; }
+        compat=$(fdtget "$OTG_DIR/mt8183-kukui-kodama-$s.dtb" / compatible 2>/dev/null || true)
+        [[ "$compat" == *"google,kodama-$s"* ]] || { echo "$OTG_DIR/mt8183-kukui-kodama-$s.dtb compat mismatch: $compat" >&2; exit 1; }
+    done
+    cp -f "$OTG_DIR/mt8183-kukui-kodama-sku16.dtb" "$work/board.dtb"
+    cp -f "$OTG_DIR/mt8183-kukui-kodama-sku32.dtb" "$work/kodama-sku32.dtb"
+    cp -f "$OTG_DIR/mt8183-kukui-kodama-sku272.dtb" "$work/kodama-sku272.dtb"
+    cp -f "$OTG_DIR/mt8183-kukui-kodama-sku288.dtb" "$work/kodama-sku288.dtb"
+    cp -f "$HOST_DIR/mt8183-kukui-kodama-sku16.dtb" "$work/menu-sku16.dtb"
+    cp -f "$HOST_DIR/mt8183-kukui-kodama-sku32.dtb" "$work/menu-sku32.dtb"
+    cp -f "$HOST_DIR/mt8183-kukui-kodama-sku272.dtb" "$work/menu-sku272.dtb"
+    cp -f "$HOST_DIR/mt8183-kukui-kodama-sku288.dtb" "$work/menu-sku288.dtb"
+    DTB_DESC="mt8183-kukui-kodama-sku16"
+    DTB_COMPAT="google,kodama-sku16"
+    CONF1_COMPAT='compatible = "google,kodama-sku16";'
+elif [[ -n "$DTB" ]]; then
     [[ -f "$DTB" ]] || { echo "missing KUKUI_DTB: $DTB" >&2; exit 1; }
     cp -f "$DTB" "$work/board.dtb"
     DTB_DESC="${DTB_DESC:-$(basename "$DTB" .dtb)}"
+    CONF1_COMPAT=""
 else
     DTB_DESC="${DTB_DESC:-mt8183-kukui-krane-sku176}"
     DTB_COMPAT="${DTB_COMPAT:-google,krane-sku176}"
+    CONF1_COMPAT=""
 fi
 [[ -n "$DTB_DESC" ]] || {
     echo "empty DTB description" >&2
@@ -118,7 +151,58 @@ if [[ -f "$work/krane-sku0.dtb" ]]; then
 fi
 kodama_images=""
 kodama_confs=""
-if [[ -f "$work/krane-sku0.dtb" ]]; then
+if [[ -n "$KODAMA_DTB_DIR" ]]; then
+    kodama_images='
+        fdt-2 {
+            description = "mt8183-kukui-kodama-sku32";
+            data = /incbin/("kodama-sku32.dtb");
+            type = "flat_dt";
+            arch = "arm64";
+            compression = "none";
+            hash-1 { algo = "crc32"; };
+        };
+        fdt-3 {
+            description = "mt8183-kukui-kodama-sku272";
+            data = /incbin/("kodama-sku272.dtb");
+            type = "flat_dt";
+            arch = "arm64";
+            compression = "none";
+            hash-1 { algo = "crc32"; };
+        };
+        fdt-4 {
+            description = "mt8183-kukui-kodama-sku288";
+            data = /incbin/("kodama-sku288.dtb");
+            type = "flat_dt";
+            arch = "arm64";
+            compression = "none";
+            hash-1 { algo = "crc32"; };
+        };'
+    kodama_confs='
+        conf-2 {
+            description = "mt8183-kukui-kodama-sku32";
+            kernel = "kernel-1";
+            fdt = "fdt-2";
+            ramdisk = "ramdisk-1";
+            loadables = "kernel-1";
+            compatible = "google,kodama-sku32";
+        };
+        conf-3 {
+            description = "mt8183-kukui-kodama-sku272";
+            kernel = "kernel-1";
+            fdt = "fdt-3";
+            ramdisk = "ramdisk-1";
+            loadables = "kernel-1";
+            compatible = "google,kodama-sku272";
+        };
+        conf-4 {
+            description = "mt8183-kukui-kodama-sku288";
+            kernel = "kernel-1";
+            fdt = "fdt-4";
+            ramdisk = "ramdisk-1";
+            loadables = "kernel-1";
+            compatible = "google,kodama-sku288";
+        };'
+elif [[ -f "$work/krane-sku0.dtb" ]]; then
     linux_src="${LINUX_SRC:-$ROOT/work/phase2/linux-6.18.28}"
     LINUX_SRC="$linux_src" KUKUI_COMPAT=google,kodama-sku16 \
         "$ROOT/bringup/boards/build-dtb.sh" "$work/kodama-out"
@@ -178,7 +262,12 @@ mkdir -p "$work/menu/lib/modules/6.18.28-mt81-kukui2"
 cp "$MENU" "$work/menu/init"
 chmod 755 "$work/menu/init"
 for ko in evdev.ko hid-multitouch.ko hid-generic.ko i2c-hid.ko i2c-hid-of.ko i2c-hid-of-goodix.ko; do
-    cp "$MOD/$ko" "$work/menu/lib/modules/6.18.28-mt81-kukui2/$ko"
+    if [[ -f "$MOD/$ko" ]]; then
+        cp "$MOD/$ko" "$work/menu/lib/modules/6.18.28-mt81-kukui2/$ko"
+    elif [[ "$ko" != "i2c-hid-of-goodix.ko" ]]; then
+        echo "missing required menu module: $MOD/$ko" >&2
+        exit 1
+    fi
 done
 (cd "$work/menu" && find . -print0 | sort -z | cpio --null -o -H newc --quiet > "$work/menu-ramdisk.cpio")
 
@@ -234,6 +323,7 @@ ${kodama_images}
             fdt = "fdt-1";
             ramdisk = "ramdisk-1";
             loadables = "kernel-1";
+            ${CONF1_COMPAT}
         };
 ${sku0_confs}
 ${kodama_confs}
@@ -256,6 +346,15 @@ EOF
 
 if [[ "${MENU_ONLY:-}" != 1 ]]; then
     pack_one emmc-ramdisk.gz "$work/android-cmd.txt" "$OUT/android.kpart"
+    mkdir -p "$OUT/android"
+    cp "$work/Image" "$OUT/android/Image"
+    cp "$work/board.dtb" "$OUT/android/${BOARD}.dtb"
+fi
+if [[ -n "$KODAMA_DTB_DIR" ]]; then
+    cp -f "$work/menu-sku16.dtb" "$work/board.dtb"
+    cp -f "$work/menu-sku32.dtb" "$work/kodama-sku32.dtb"
+    cp -f "$work/menu-sku272.dtb" "$work/kodama-sku272.dtb"
+    cp -f "$work/menu-sku288.dtb" "$work/kodama-sku288.dtb"
 fi
 pack_one menu-ramdisk.cpio "$work/menu-cmd.txt" "$OUT/menu.kpart"
 
@@ -266,9 +365,6 @@ if [[ "${MENU_ONLY:-}" == 1 ]]; then
     exit 0
 fi
 
-mkdir -p "$OUT/android"
-cp "$work/Image" "$OUT/android/Image"
-cp "$work/board.dtb" "$OUT/android/${BOARD}.dtb"
 # kexec does not expand kern_guid=%U. The rest matches the eMMC FIT.
 sed 's/^kern_guid=%U //' "$work/android-cmd.txt" > "$OUT/android/cmdline"
 

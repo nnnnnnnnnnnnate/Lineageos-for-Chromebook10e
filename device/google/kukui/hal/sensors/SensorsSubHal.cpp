@@ -16,7 +16,6 @@
 #define LOG_TAG "GoogleIIOSensorSubHal"
 
 #include "SensorsSubHal.h"
-#include "LightSensor.h"
 #include <android/hardware/sensors/2.1/types.h>
 #include <log/log.h>
 
@@ -140,13 +139,7 @@ SensorsSubHal::SensorsSubHal() : mCallback(nullptr), mNextHandle(1) {
     } else {
         ALOGE("SensorsSubHal: load_iio_devices returned error %d", err);
     }
-
-    // The EC light sensor has no IIO buffer, so it is not one of the devices above.
-    LightSensor* light = LightSensor::build(mNextHandle, this);
-    if (light != nullptr) {
-        mLightHandle = mNextHandle++;
-        mSensors[mLightHandle] = std::unique_ptr<SensorBase>(light);
-    }
+    // Kodama has no ambient light sensor (has-lid-light-sensor: false).
 }
 
 // Methods from ::android::hardware::sensors::V2_1::ISensors follow.
@@ -241,13 +234,8 @@ Return<void> SensorsSubHal::debug(const hidl_handle& fd, const hidl_vec<hidl_str
         stream << "handle: " << info.sensorHandle << std::endl;
         stream << "resolution: " << info.resolution << " minDelay: " << info.minDelay
                << " maxDelay:" << info.maxDelay << std::endl;
-        if (sensor.first == mLightHandle) {
-            LightSensor* light = static_cast<LightSensor*>(sensor.second.get());
-            stream << "sysfs " << light->inputPath() << std::endl;
-        } else {
-            HWSensorBase* hwSensor = static_cast<HWSensorBase*>(sensor.second.get());
-            stream << "iio path" << hwSensor->mIioData.sysfspath << std::endl;
-        }
+        HWSensorBase* hwSensor = static_cast<HWSensorBase*>(sensor.second.get());
+        stream << "iio path" << hwSensor->mIioData.sysfspath << std::endl;
     }
 
     stream << std::endl;

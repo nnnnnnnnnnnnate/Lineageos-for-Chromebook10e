@@ -16,3 +16,8 @@ vendor_dlkm                                             /vendor_dlkm    erofs   
 # this 6.18 kernel no longer has that file, so swapon_all aborts before
 # disksize is set. mmd sets the device up from mmd.zram.* instead.
 
+# USB mass storage (public volume) for the Type-C port. The installer
+# reuses vold's mount by major:minor so this does not conflict with
+# Install to eMMC (see installer/kukui-installd.sh mount_payload).
+/devices/platform/*/usb*                                auto      auto      defaults                                                voldmanaged=usb:auto
+

@@ -1,64 +1,63 @@
-evdev.ko:
-hid-generic.ko:
 hid-multitouch.ko:
-i2c-hid.ko:
-i2c-hid-of-goodix.ko: i2c-hid.ko
-i2c-hid-of.ko: i2c-hid.ko
-usb-storage.ko:
-fuse.ko:
-nf_defrag_ipv4.ko:
-nf_reject_ipv4.ko:
-ipv6.ko:
-nf_defrag_ipv6.ko:
-nf_reject_ipv6.ko: ipv6.ko
-nf_conntrack.ko: nf_defrag_ipv4.ko nf_defrag_ipv6.ko
-nf_nat.ko: nf_conntrack.ko
-nfnetlink.ko:
-nf_tables.ko: nfnetlink.ko
-nft_chain_nat.ko: nf_tables.ko nf_nat.ko
-x_tables.ko:
-nft_compat.ko: nf_tables.ko nfnetlink.ko x_tables.ko
-nft_ct.ko: nf_tables.ko nf_conntrack.ko
-nft_limit.ko: nf_tables.ko
-nft_log.ko: nf_tables.ko
-nft_masq.ko: nf_tables.ko nf_nat.ko nf_conntrack.ko
-nft_nat.ko: nf_tables.ko nf_conntrack.ko nf_nat.ko
-nft_numgen.ko: nf_tables.ko
-nft_quota.ko: nf_tables.ko
-nft_reject.ko: nf_tables.ko
-nft_reject_inet.ko: nf_tables.ko nf_reject_ipv4.ko nf_reject_ipv6.ko nft_reject.ko
-xfrm_algo.ko:
-xfrm_user.ko: xfrm_algo.ko
-xt_tcpudp.ko: x_tables.ko
-xt_mark.ko: x_tables.ko
+hid-generic.ko:
 xt_bpf.ko: x_tables.ko
-xt_policy.ko: x_tables.ko
-xt_owner.ko: x_tables.ko
-xt_limit.ko: x_tables.ko
-xt_u32.ko: x_tables.ko
-xt_IDLETIMER.ko: x_tables.ko
-xt_state.ko: x_tables.ko nf_conntrack.ko
-xt_connmark.ko: x_tables.ko nf_conntrack.ko
+xfrm_algo.ko:
+fuse.ko:
+nft_numgen.ko: nf_tables.ko nfnetlink.ko
+nft_ct.ko: nf_conntrack.ko nf_defrag_ipv6.ko nf_defrag_ipv4.ko nf_tables.ko nfnetlink.ko
+nfnetlink.ko:
+nf_defrag_ipv4.ko:
+iptable_mangle.ko: ip_tables.ko x_tables.ko
+ip6table_mangle.ko: ipv6.ko ip6_tables.ko x_tables.ko
+xt_state.ko: nf_conntrack.ko nf_defrag_ipv6.ko nf_defrag_ipv4.ko x_tables.ko
 ip_tables.ko: x_tables.ko
-ip6_tables.ko: x_tables.ko
-iptable_filter.ko: x_tables.ko ip_tables.ko
-iptable_mangle.ko: x_tables.ko ip_tables.ko
-iptable_raw.ko: x_tables.ko ip_tables.ko
-ip6table_filter.ko: x_tables.ko ip6_tables.ko
-ip6table_mangle.ko: x_tables.ko ip6_tables.ko ipv6.ko
-ip6table_raw.ko: x_tables.ko ip6_tables.ko
-ipt_REJECT.ko: x_tables.ko nf_reject_ipv4.ko
-ip6t_REJECT.ko: x_tables.ko nf_reject_ipv6.ko
+nf_defrag_ipv6.ko:
+i2c-hid.ko:
+xt_tcpudp.ko: x_tables.ko
+nft_limit.ko: nf_tables.ko nfnetlink.ko
+ip6t_REJECT.ko: nf_reject_ipv6.ko ipv6.ko x_tables.ko
+nf_tables.ko: nfnetlink.ko
+nft_log.ko: nf_tables.ko nfnetlink.ko
+configs.ko:
+sch_ingress.ko:
+nft_quota.ko: nf_tables.ko nfnetlink.ko
+xt_mark.ko: x_tables.ko
+nf_nat.ko: nf_conntrack.ko nf_defrag_ipv6.ko nf_defrag_ipv4.ko
+xt_connmark.ko: nf_conntrack.ko nf_defrag_ipv6.ko nf_defrag_ipv4.ko x_tables.ko
+nf_reject_ipv4.ko:
+udp_diag.ko: ipv6.ko
+xt_owner.ko: x_tables.ko
 dummy.ko:
 af_key.ko: xfrm_algo.ko
-nfnetlink_log.ko: nfnetlink.ko
-configs.ko:
-iptable_nat.ko: x_tables.ko ip_tables.ko nf_nat.ko
-ip6table_nat.ko: x_tables.ko ip6_tables.ko nf_nat.ko
-xt_MASQUERADE.ko: x_tables.ko nf_nat.ko nf_conntrack.ko
-udp_diag.ko: ipv6.ko
-xt_TCPMSS.ko: x_tables.ko
+xt_policy.ko: x_tables.ko
+iptable_nat.ko: nf_nat.ko ip_tables.ko nf_conntrack.ko nf_defrag_ipv6.ko nf_defrag_ipv4.ko x_tables.ko
+ip6table_filter.ko: ip6_tables.ko x_tables.ko
+nf_reject_ipv6.ko: ipv6.ko
+ipv6.ko:
+x_tables.ko:
+xfrm_user.ko: xfrm_algo.ko
+xt_MASQUERADE.ko: nf_nat.ko nf_conntrack.ko nf_defrag_ipv6.ko nf_defrag_ipv4.ko x_tables.ko
+ip6table_nat.ko: nf_nat.ko ip6_tables.ko nf_conntrack.ko nf_defrag_ipv6.ko nf_defrag_ipv4.ko x_tables.ko
+iptable_filter.ko: ip_tables.ko x_tables.ko
+xt_u32.ko: x_tables.ko
+iptable_raw.ko: ip_tables.ko x_tables.ko
+ip6table_raw.ko: ip6_tables.ko x_tables.ko
+ip6_tables.ko: x_tables.ko
+xt_limit.ko: x_tables.ko
+nf_conntrack.ko: nf_defrag_ipv6.ko nf_defrag_ipv4.ko
 xt_NFLOG.ko: x_tables.ko
-sch_ingress.ko:
-cls_bpf.ko:
 act_bpf.ko:
+xt_IDLETIMER.ko: x_tables.ko
+nft_reject.ko: nf_tables.ko nfnetlink.ko
+nfnetlink_log.ko: nfnetlink.ko
+usb-storage.ko:
+ipt_REJECT.ko: nf_reject_ipv4.ko x_tables.ko
+nft_nat.ko: nf_nat.ko nf_conntrack.ko nf_defrag_ipv6.ko nf_defrag_ipv4.ko nf_tables.ko nfnetlink.ko
+evdev.ko:
+nft_masq.ko: nf_nat.ko nf_conntrack.ko nf_defrag_ipv6.ko nf_defrag_ipv4.ko nf_tables.ko nfnetlink.ko
+nft_chain_nat.ko: nf_nat.ko nf_conntrack.ko nf_defrag_ipv6.ko nf_defrag_ipv4.ko nf_tables.ko nfnetlink.ko
+nft_compat.ko: nf_tables.ko nfnetlink.ko x_tables.ko
+i2c-hid-of.ko: i2c-hid.ko
+xt_TCPMSS.ko: x_tables.ko
+cls_bpf.ko:
+nft_reject_inet.ko: nft_reject.ko nf_reject_ipv4.ko nf_reject_ipv6.ko ipv6.ko nf_tables.ko nfnetlink.ko

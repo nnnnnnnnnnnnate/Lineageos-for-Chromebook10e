@@ -1,0 +1,26 @@
+# Kodama (Lenovo Chromebook 10e) kernel config overrides for Linux 6.18.28
+# Apply together with bringup/phase2/config.fragment and bringup/camera/config.fragment.
+
+# External Display (DPI0 -> ITE IT6505 DP bridge) triggers black-screen
+# panel bring-up failures on Kodama; disable completely.
+# CONFIG_DRM_ITE_IT6505 is not set
+
+# Kodama has no ambient light sensor (chromeos-config: has-lid-light-sensor=False).
+# CONFIG_IIO_CROS_EC_LIGHT_PROX is not set
+
+# Touchscreen on Kodama is ELAN hid-over-i2c @0x10 (04F3:2ABE), not Krane Goodix @0x5d.
+# CONFIG_I2C_HID_OF_GOODIX is not set
+CONFIG_I2C_HID_OF=m
+CONFIG_HID_MULTITOUCH=m
+
+# USB host, Type-C port controller, and removable USB flash drive filesystems
+# (vold mounts /devices/platform/*/usb* as voldmanaged=usb:auto; ChromeOS
+# recovery uses mtu3 host + xhci-mtk + exFAT/VFAT/NTFS kernel drivers).
+CONFIG_USB_XHCI_MTK=y
+CONFIG_USB_STORAGE=m
+CONFIG_USB_UAS=m
+CONFIG_VFAT_FS=y
+CONFIG_EXFAT_FS=y
+CONFIG_NTFS3_FS=m
+CONFIG_TYPEC=m
+CONFIG_TYPEC_CROS_EC=m

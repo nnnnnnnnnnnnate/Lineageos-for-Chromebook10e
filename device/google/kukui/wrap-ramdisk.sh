@@ -2,12 +2,16 @@
 # Put kukui-keep in front of Android's init and add the early modules.
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
-BUILD_TOP=${ANDROID_BUILD_TOP:-/run/media/alpha/YMTC/lineage-23.2}
-PRODUCT_OUT=${PRODUCT_OUT:-$BUILD_TOP/out/target/product/kukui}
+BUILD_TOP=${ANDROID_BUILD_TOP:-}
+PRODUCT_OUT=${PRODUCT_OUT:-${BUILD_TOP:+$BUILD_TOP/out/target/product/kukui}}
+if [ -z "$PRODUCT_OUT" ]; then
+    echo "set ANDROID_BUILD_TOP or PRODUCT_OUT" >&2
+    exit 1
+fi
 RAMDISK=${1:-$PRODUCT_OUT/ramdisk.img}
 WORKDIR=${2:-/tmp/kukui-ramdisk}
-KEEP=$PRODUCT_OUT/system/bin/kukui-keep
-MODS=$ROOT/prebuilt/6.18.28-mt81-kukui2
+KEEP=${KUKUI_KEEP:-$PRODUCT_OUT/system/bin/kukui-keep}
+MODS=${KUKUI_RAMDISK_MODS:-$ROOT/prebuilt/6.18.28-mt81-kukui2}
 rm -rf "$WORKDIR"
 mkdir -p "$WORKDIR/root"
 cd "$WORKDIR"

@@ -1,74 +1,75 @@
-rfkill.ko:
-cfg80211.ko: rfkill.ko
-libarc4.ko:
-mac80211.ko: cfg80211.ko libarc4.ko
-ath.ko: cfg80211.ko
-ath10k_core.ko: mac80211.ko cfg80211.ko ath.ko
-ath10k_sdio.ko: ath10k_core.ko
-sbs-battery.ko:
-cros_usbpd-charger.ko:
-cros-ec-typec.ko:
-ecc.ko:
-ecdh_generic.ko: ecc.ko
-bluetooth.ko: rfkill.ko ecdh_generic.ko
-btqca.ko: bluetooth.ko
-btbcm.ko: bluetooth.ko
-btrtl.ko: bluetooth.ko
-hci_uart.ko: bluetooth.ko btbcm.ko btrtl.ko btqca.ko
-hidp.ko: bluetooth.ko
-rfcomm.ko: bluetooth.ko
-uhid.ko:
-kfifo_buf.ko:
-industrialio-triggered-buffer.ko: kfifo_buf.ko
-cros-ec-sensors-core.ko: kfifo_buf.ko industrialio-triggered-buffer.ko
-cros_ec_sensors.ko: cros-ec-sensors-core.ko
-cros_ec_light_prox.ko: cros-ec-sensors-core.ko
-mtk_wdt.ko:
-mc.ko:
-snd-soc-mtk-common.ko:
-snd-soc-mt8183-afe.ko: snd-soc-mtk-common.ko
-snd-soc-mt6358.ko:
-snd-soc-max98357a.ko:
-snd-soc-ts3a227e.ko:
-snd-soc-bt-sco.ko:
-mt8183-mt6358-ts3a227-max98357.ko: snd-soc-mt8183-afe.ko snd-soc-ts3a227e.ko
-snd-seq-device.ko:
-snd-rawmidi.ko: snd-seq-device.ko
-snd-ump.ko: snd-rawmidi.ko snd-seq-device.ko
-snd-hwdep.ko:
-snd-usbmidi-lib.ko: snd-rawmidi.ko
-snd-usb-audio.ko: snd-usbmidi-lib.ko snd-hwdep.ko snd-ump.ko mc.ko
-mtk_scp_ipi.ko:
-mtk_rpmsg.ko:
-mtk_scp.ko: mtk_scp_ipi.ko mtk_rpmsg.ko
-mtk-vpu.ko:
-videobuf2-common.ko: mc.ko
-videobuf2-memops.ko: videobuf2-common.ko
-videobuf2-dma-contig.ko: videobuf2-memops.ko videobuf2-common.ko
-videodev.ko: mc.ko
-videobuf2-v4l2.ko: videobuf2-common.ko mc.ko videodev.ko
-v4l2-async.ko: videodev.ko mc.ko
-v4l2-fwnode.ko: v4l2-async.ko videodev.ko
-phy-mtk-mipi-csi-0-5.ko:
-mtk-seninf.ko: mc.ko videodev.ko v4l2-async.ko v4l2-fwnode.ko
-mtk-camsv.ko: videobuf2-common.ko videodev.ko mc.ko v4l2-async.ko videobuf2-v4l2.ko videobuf2-dma-contig.ko
-dw9768.ko: videodev.ko mc.ko v4l2-async.ko
-ov8856.ko: videodev.ko mc.ko v4l2-fwnode.ko v4l2-async.ko
-ov02a10.ko: v4l2-fwnode.ko videodev.ko mc.ko v4l2-async.ko
-v4l2-mem2mem.ko: videobuf2-common.ko videobuf2-v4l2.ko videodev.ko mc.ko
-v4l2-h264.ko:
-v4l2-vp9.ko:
-mtk-vcodec-common.ko: mtk-vpu.ko mtk_scp.ko mtk_scp_ipi.ko
-mtk-vcodec-dbgfs.ko: mtk-vcodec-common.ko
-mtk-vcodec-dec.ko: mtk-vcodec-common.ko v4l2-mem2mem.ko videodev.ko videobuf2-v4l2.ko videobuf2-common.ko v4l2-vp9.ko v4l2-h264.ko mc.ko mtk-vcodec-dbgfs.ko videobuf2-dma-contig.ko
-mtk-vcodec-enc.ko: mtk-vcodec-common.ko v4l2-mem2mem.ko videobuf2-common.ko videodev.ko videobuf2-dma-contig.ko videobuf2-v4l2.ko mtk-vcodec-dbgfs.ko
-mtk-mdp3.ko: mtk_scp.ko v4l2-mem2mem.ko videobuf2-dma-contig.ko videodev.ko mtk_scp_ipi.ko videobuf2-common.ko videobuf2-v4l2.ko
-rtc-mt6397.ko:
 tpm_tis_core.ko:
-tpm_tis_spi.ko: tpm_tis_core.ko
-coreboot_table.ko:
+mtk-vcodec-dec.ko: videobuf2-dma-contig.ko videobuf2-memops.ko mtk-vcodec-dbgfs.ko mtk-vcodec-common.ko mtk_scp.ko mtk_rpmsg.ko mtk_scp_ipi.ko mtk-vpu.ko v4l2-h264.ko v4l2-vp9.ko v4l2-mem2mem.ko videobuf2-v4l2.ko videodev.ko videobuf2-common.ko mc.ko
+snd-ump.ko: snd-rawmidi.ko snd-seq-device.ko
+v4l2-async.ko: videodev.ko mc.ko
 vpd-sysfs.ko: coreboot_table.ko
-tun.ko:
-usb-storage.ko:
+mtk-seninf.ko: v4l2-fwnode.ko v4l2-async.ko videodev.ko mc.ko
+ath10k_core.ko: ath.ko mac80211.ko libarc4.ko cfg80211.ko rfkill.ko
+sbs-battery.ko:
+v4l2-vp9.ko:
+videobuf2-memops.ko: videobuf2-common.ko mc.ko
+hidp.ko: bluetooth.ko ecdh_generic.ko ecc.ko rfkill.ko
+industrialio-triggered-buffer.ko: kfifo_buf.ko
+mtk-camsv.ko: v4l2-async.ko videobuf2-dma-contig.ko videobuf2-memops.ko videobuf2-v4l2.ko videodev.ko videobuf2-common.ko mc.ko
+gc5035.ko: v4l2-fwnode.ko v4l2-async.ko videodev.ko mc.ko
+bluetooth.ko: ecdh_generic.ko ecc.ko rfkill.ko
+kfifo_buf.ko:
+snd-soc-mt6358.ko:
+ecdh_generic.ko: ecc.ko
+cros_usbpd-charger.ko:
+coreboot_table.ko:
+mtk-vcodec-enc.ko: videobuf2-dma-contig.ko videobuf2-memops.ko mtk-vcodec-dbgfs.ko mtk-vcodec-common.ko mtk_scp.ko mtk_rpmsg.ko mtk_scp_ipi.ko mtk-vpu.ko v4l2-mem2mem.ko videobuf2-v4l2.ko videodev.ko videobuf2-common.ko mc.ko
+rfkill.ko:
+ath10k_sdio.ko: ath10k_core.ko ath.ko mac80211.ko libarc4.ko cfg80211.ko rfkill.ko
+videobuf2-common.ko: mc.ko
+mtk_wdt.ko:
+mtk-vpu.ko:
+videodev.ko: mc.ko
+v4l2-fwnode.ko: v4l2-async.ko videodev.ko mc.ko
+cros-ec-sensors-core.ko: industrialio-triggered-buffer.ko kfifo_buf.ko
+snd-seq-device.ko:
+mtk_rpmsg.ko:
 uas.ko: usb-storage.ko
+v4l2-mem2mem.ko: videobuf2-v4l2.ko videodev.ko videobuf2-common.ko mc.ko
+videobuf2-dma-contig.ko: videobuf2-memops.ko videobuf2-common.ko mc.ko
+ov02a10.ko: v4l2-fwnode.ko v4l2-async.ko videodev.ko mc.ko
+snd-usb-audio.ko: snd-ump.ko snd-hwdep.ko snd-usbmidi-lib.ko snd-rawmidi.ko snd-seq-device.ko mc.ko
+libarc4.ko:
+btqca.ko: bluetooth.ko ecdh_generic.ko ecc.ko rfkill.ko
+hci_uart.ko: btqca.ko btrtl.ko btbcm.ko bluetooth.ko ecdh_generic.ko ecc.ko rfkill.ko
+ath.ko: cfg80211.ko rfkill.ko
+mt8183-mt6358-ts3a227-max98357.ko: snd-soc-ts3a227e.ko snd-soc-mt8183-afe.ko snd-soc-mtk-common.ko
+snd-soc-max98357a.ko:
+mtk-vcodec-dbgfs.ko: mtk-vcodec-common.ko mtk_scp.ko mtk_rpmsg.ko mtk_scp_ipi.ko mtk-vpu.ko
+phy-mtk-mipi-csi-0-5.ko:
+cfg80211.ko: rfkill.ko
+snd-rawmidi.ko: snd-seq-device.ko
+dw9768.ko: v4l2-async.ko videodev.ko mc.ko
+mc.ko:
+ov5695.ko: v4l2-fwnode.ko v4l2-async.ko videodev.ko mc.ko
+uhid.ko:
+btbcm.ko: bluetooth.ko ecdh_generic.ko ecc.ko rfkill.ko
+mtk-vcodec-common.ko: mtk_scp.ko mtk_rpmsg.ko mtk_scp_ipi.ko mtk-vpu.ko
+rfcomm.ko: bluetooth.ko ecdh_generic.ko ecc.ko rfkill.ko
+snd-soc-mtk-common.ko:
+videobuf2-v4l2.ko: videodev.ko videobuf2-common.ko mc.ko
+rtc-mt6397.ko:
+usb-storage.ko:
+mtk-mdp3.ko: videobuf2-dma-contig.ko videobuf2-memops.ko mtk_scp.ko mtk_rpmsg.ko mtk_scp_ipi.ko v4l2-mem2mem.ko videobuf2-v4l2.ko videodev.ko videobuf2-common.ko mc.ko
+tpm_tis_spi.ko: tpm_tis_core.ko
+cros-ec-typec.ko: typec.ko
+tun.ko:
+v4l2-h264.ko:
+mtk_scp.ko: mtk_rpmsg.ko mtk_scp_ipi.ko
+snd-hwdep.ko:
+cros_ec_sensors.ko: cros-ec-sensors-core.ko industrialio-triggered-buffer.ko kfifo_buf.ko
+ecc.ko:
 ntfs3.ko:
+snd-soc-bt-sco.ko:
+btrtl.ko: bluetooth.ko ecdh_generic.ko ecc.ko rfkill.ko
+snd-soc-mt8183-afe.ko: snd-soc-mtk-common.ko
+mtk_scp_ipi.ko:
+mac80211.ko: libarc4.ko cfg80211.ko rfkill.ko
+snd-usbmidi-lib.ko: snd-rawmidi.ko snd-seq-device.ko
+typec.ko:
+snd-soc-ts3a227e.ko:

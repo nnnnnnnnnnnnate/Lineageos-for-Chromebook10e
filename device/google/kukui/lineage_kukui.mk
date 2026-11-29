@@ -9,7 +9,7 @@ $(call inherit-product, device/google/kukui/device.mk)
 PRODUCT_NAME := lineage_kukui
 PRODUCT_DEVICE := kukui
 PRODUCT_BRAND := Android
-PRODUCT_MODEL := Lenovo IdeaPad Duet
+PRODUCT_MODEL := Lenovo 10e Chromebook Tablet
 PRODUCT_MANUFACTURER := Google
 
 TARGET_SCREEN_WIDTH := 1920

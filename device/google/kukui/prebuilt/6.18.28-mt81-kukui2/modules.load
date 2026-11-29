@@ -2,7 +2,6 @@ evdev.ko
 hid-generic.ko
 hid-multitouch.ko
 i2c-hid.ko
-i2c-hid-of-goodix.ko
 i2c-hid-of.ko
 usb-storage.ko
 fuse.ko

@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Rear camera (GC5035) for Kodama sku272 (AUO panel) and sku288 (BOE panel).
+ * Verified against ChromeOS 16836.33.0 fdt-7.dtb (sku272) and fdt-8.dtb (sku288).
+ */
+#include "mt8183-kukui-kodama-common.dtsi"
+
+&{/soc/i2c@11009000} {
+	sensor_main@37 {
+		compatible = "galaxycore,gc5035";
+		reg = <0x37>;
+		clocks = <TOPCK 4>, <TOPCK 100>;	/* CLK_TOP_MUX_CAMTG, CLK_TOP_UNIVP_192M_D8 */
+		clock-names = "mclk", "freq_mux";
+		clock-frequency = <24000000>;
+		assigned-clocks = <TOPCK 4>, <TOPCK 100>;
+		assigned-clock-parents = <TOPCK 100>;
+		assigned-clock-rates = <0>, <24000000>;
+		resetb-gpios = <PIO 111 1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&{/soc/pinctrl@10005000/cam0-pins}>;
+		avdd28-supply = <REG(ldo_vcama2)>;
+		dvdd12-supply = <REG(ldo_vcamd)>;
+		iovdd-supply = <REG(ldo_vcamio)>;
+		lens-focus = <&{/soc/i2c@11009000/lens@c}>;
+
+		port {
+			gc5035_ep: endpoint {
+				remote-endpoint = <&seninf_in0_ep>;
+				data-lanes = <1 3>;
+				link-frequencies = /bits/ 64 <438000000>;
+			};
+		};
+	};
+};
+
+&seninf_in0_ep {
+	remote-endpoint = <&gc5035_ep>;
+};

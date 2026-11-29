@@ -15,7 +15,7 @@
 -->
 
 <permissions>
-    <feature name="android.software.activities_on_secondary_displays" />
+    <!-- External display (DPI0 + IT6505) disabled on Kodama; omit secondary display feature. -->
     <feature name="android.software.autofill" />
     <feature name="android.software.companion_device_setup" />
     <feature name="android.software.home_screen" />

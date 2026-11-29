@@ -327,7 +327,7 @@ new file mode 100644
 index 0000000..96786f1
 --- /dev/null
 +++ b/audio/aidl/default/include/core-impl/KukuiMixer.h
-@@ -0,0 +1,128 @@
+@@ -0,0 +1,129 @@
 +#pragma once
 +
 +extern "C" {
@@ -400,6 +400,7 @@ index 0000000..96786f1
 +    if (headphone) {
 +        setValues("I2S3_CH1 DL1_CH1", 0);
 +        setValues("I2S3_CH2 DL1_CH2", 0);
++        setValues("Headphone Volume", 0);
 +        setValues("ADDA_DL_CH1 DL1_CH1", 1);
 +        setValues("ADDA_DL_CH2 DL1_CH2", 1);
 +        setValues("HPL Mux", 2);
@@ -643,7 +644,7 @@ index 8455680..279c376 100644
          auto streamDataProcessor = getContext().getStreamDataProcessor().lock();
          if (streamDataProcessor != nullptr) {
              streamDataProcessor->setAudioDevice(devices[0]);
-@@ -176,20 +226,45 @@ bool StreamPrimary::isStubStream() {
+@@ -176,20 +226,50 @@ bool StreamPrimary::isStubStream() {
  // static
  StreamPrimary::AlsaDeviceId StreamPrimary::getCardAndDeviceId(
          const std::vector<AudioDevice>& devices) {
@@ -683,8 +684,13 @@ index 8455680..279c376 100644
 +        return useKukuiCard(cardAndDeviceId);
 +    }
 +    if (devices[0].type.connection == AudioDeviceDescription::CONNECTION_ANALOG) {
-+        int analogDev = ::android::base::GetIntProperty(
-+                "ro.vendor.audio.tinyalsa.analog_device", 2);
++        const bool isHeadsetMic = kukuiAudioRoute() &&
++                devices[0].type.type == AudioDeviceType::IN_HEADSET;
++        int analogDev = isHeadsetMic
++                ? ::android::base::GetIntProperty(
++                          "ro.vendor.audio.tinyalsa.analog_input_device", 5)
++                : ::android::base::GetIntProperty(
++                          "ro.vendor.audio.tinyalsa.analog_device", 2);
 +        if (analogDev >= 0) {
 +            LOG(DEBUG) << __func__ << ": using analog device id " << analogDev;
 +            return useKukuiCard({kDefaultCardAndDeviceId.first, analogDev});

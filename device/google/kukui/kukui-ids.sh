@@ -27,5 +27,31 @@ if [ -z "$(getprop ro.boot.hardware.revision)" ]; then
     rev=$(cell "$CB/board-id")
     sku=$(cell "$CB/sku-id")
     [ -n "$rev" ] && setprop ro.boot.hardware.revision "rev$rev${sku:+ sku$sku}"
+    if [ -n "$sku" ]; then
+        setprop ro.vendor.kodama.sku "$sku"
+        # SKU matrix verified from ChromeOS 16836.33.0 recovery DTBs (fdt-6..9)
+        case "$sku" in
+            16)
+                setprop ro.vendor.kodama.panel "auo,b101uan08.3"
+                setprop ro.vendor.kodama.rear_camera "ovti,ov5695"
+                ;;
+            32)
+                setprop ro.vendor.kodama.panel "boe,tv101wum-n53"
+                setprop ro.vendor.kodama.rear_camera "ovti,ov5695"
+                ;;
+            272)
+                setprop ro.vendor.kodama.panel "auo,b101uan08.3"
+                setprop ro.vendor.kodama.rear_camera "galaxycore,gc5035"
+                ;;
+            288)
+                setprop ro.vendor.kodama.panel "boe,tv101wum-n53"
+                setprop ro.vendor.kodama.rear_camera "galaxycore,gc5035"
+                ;;
+            *)
+                setprop ro.vendor.kodama.panel "unknown"
+                setprop ro.vendor.kodama.rear_camera "unknown"
+                ;;
+        esac
+    fi
 fi
 exit 0

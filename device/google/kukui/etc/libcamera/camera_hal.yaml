@@ -1,10 +1,16 @@
-# Pictures from both sensors are already the right way up.
-# The front sensor's device tree rotation of 180 does that flip.
-# Do not add another turn here.
+# Kodama camera mapping (verified against ChromeOS 16836.33.0 recovery DTBs
+# fdt-6..9 and /etc/camera/camera_config_kodama.json):
+# - sku16 / sku32  : rear OV5695 (/soc/i2c@11009000/sensor_main@36)
+# - sku272 / sku288: rear GC5035 (/soc/i2c@11009000/sensor_main@37)
+# - all SKUs       : front OV02A10 (/soc/i2c@11008000/sensor_sub@3d, DT rotation = 180)
+# Pictures from all sensors are right-way up; do not add extra rotation here.
 cameras:
-  "/base/soc/i2c@11009000/camera@10":
+  "/base/soc/i2c@11009000/sensor_main@36":
     location: back
     rotation: 0
-  "/base/soc/i2c@11008000/camera@3d":
+  "/base/soc/i2c@11009000/sensor_main@37":
+    location: back
+    rotation: 0
+  "/base/soc/i2c@11008000/sensor_sub@3d":
     location: front
     rotation: 0
