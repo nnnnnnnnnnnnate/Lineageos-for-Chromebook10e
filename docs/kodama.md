@@ -10,7 +10,7 @@ Kodama is an MT8183 Kukui board. This tree was tested on one
 | Display | Works. Mainline 6.18.28 Kodama DTB, panel `auo,b101uan08.3`. |
 | Touch / stylus | Works with the `04F3:2ABE` IDC files in this tree. |
 | Wi-Fi | Works. ath10k SDIO QCA6174. |
-| Bluetooth | Not tested. |
+| Bluetooth | Works. QCA6174 over UART. |
 | Audio / microphone | Works with the existing Kukui audio HAL and UCM. |
 | Keyboard / touchpad | Works. Hammer keyboard cover over the internal USB hub. |
 | Battery / charger | Works. Battery and charger are reported. |
@@ -18,7 +18,7 @@ Kodama is an MT8183 Kukui board. This tree was tested on one
 | Brightness | Works. |
 | eMMC install | Works with the Android-only installer path. |
 | Camera | **Not working. `dumpsys media.camera` reports 0 camera devices.** |
-| External display | Not implemented. |
+| External display | Video output not verified. |
 | SELinux | Permissive. |
 
 ### Camera is not supported
@@ -151,12 +151,13 @@ credentials, or an IP address in the tree.
   headset port (the APM never calls `connectExternalDevice`). Manual
   tinymix routing works. Do NOT add the wired ports to `attachedDevices`:
   it hangs the boot.
-- External display not implemented.
+- Video output (external display) is not verified.
 - SELinux is permissive.
 - Charger behavior above 5 V was not tested.
 - Only `kodama-sku16` was tested. Other Kodama SKUs may use different
   panels or touch controllers.
-- Wired USB adb/MTP is not implemented; the USB controller stays in
-  host mode for USB boot. Use wireless adb.
-- USB mass storage is not auto-mounted (the `voldmanaged=usb:auto` entry was
-  removed to keep the eMMC installer working); mount manually.
+- Wired USB adb/MTP is not physically implementable: the USB controller
+  stays in host mode for USB boot and cannot switch to gadget mode. Use
+  wireless adb.
+- USB mass storage auto-mounts (`voldmanaged=usb:auto` is restored; the
+  eMMC installer reuses the existing mount instead of re-mounting).

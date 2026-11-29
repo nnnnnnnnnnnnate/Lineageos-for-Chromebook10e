@@ -35,7 +35,7 @@
 
 ### 3. 本仓库完成的工作
 
-- **修复「Install to eMMC」安装器**：去掉 fstab 的 `voldmanaged=usb:auto`，解决 vold 抢占 `pmOS_boot` 导致的 `Same superblock, different security settings` 挂载失败。
+- **修复「Install to eMMC」安装器**：vold 抢占 `pmOS_boot` 会让挂载报 `Same superblock, different security settings`；安装器改为复用已有挂载点（按 major:minor），`voldmanaged=usb:auto` 保留，插 U 盘仍自动挂载。
 - 键盘功能键映射（Whiskers 18d1:503d）、EC Type-C 模块、无线调试跨重启持久化、按系统语言选 NTP 并强制早期对时。
 - 重新构建与镜像内核配置 **ABI 匹配的 vendor_dlkm 模块**（修复 Wi-Fi / 蓝牙 / 电池计量 / 自动旋转失效）。
 - 产出可直接交付的发布包与安装说明。
@@ -90,7 +90,7 @@ img  SHA-256: 4c4f523bd4369b5d13b2be69b87aa183075d9871cfdb7ae185521028dd7365ac
 | U 盘启动（Ctrl+U） | ✅ |
 | eMMC 安装（Install to eMMC） | ✅ |
 | 无线调试（跨重启自恢复） | ✅ |
-| U 盘 / USB 大容量存储（C 口） | ✅（需手动挂载） |
+| U 盘 / USB 大容量存储（C 口） | ✅（自动挂载） |
 
 ## 已知限制
 
@@ -98,7 +98,7 @@ img  SHA-256: 4c4f523bd4369b5d13b2be69b87aa183075d9871cfdb7ae185521028dd7365ac
 | --- | --- |
 | 相机 | ❌ 设备树无摄像头节点，系统报告 0 个相机设备（相机移植进行中） |
 | **3.5 mm 耳机孔** | ❌ 暂不支持自动路由（手动 `tinymix` 可用） |
-| **USB-C 有线 adb** | ❌ 物理层无法实现（该口在启动时固定为 host），不能有线 adb / MTP，调试与传文件请用**无线 adb** |
+| **USB-C 有线 adb** | ❌ 物理层无法实现（该口在启动时固定为 host，无法切 gadget）；不能有线 adb / MTP，调试与传文件请用**无线 adb** |
 | **视频输出（外接显示）** | ⚠️ 仍未测试，不保证可用 |
 | 无 RTC | 每次开机时间先回到构建时间，联网后自动校准（中文系统自动用国内 NTP） |
 | SELinux | permissive 模式 |
