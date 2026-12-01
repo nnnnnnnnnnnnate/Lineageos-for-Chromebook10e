@@ -52,16 +52,16 @@
 
 ## 下载
 
-从 GitHub Release **[`kodama-20261129`](https://github.com/nnnnnnnnnnnnate/kodama-lineageos/releases/tag/kodama-20261129)** 下载 **`Kukui-Kodama-LineageOS.zip`**（约 1.02 GB，zip 内含完整刷机镜像和校验文件）。
+从 GitHub Release **[`kodama-20261201`](https://github.com/nnnnnnnnnnnnate/kodama-lineageos/releases/tag/kodama-20261201)** 下载 **`lineage-23.2-kodama-4sku-20261201.zip`**（约 1.05 GB，内含完整刷机镜像与校验文件）。
 
 校验值：
 
 ```
-zip  SHA-256: c5d33e9735346601a8a97f6a3066fa816e4428c3ba46b55b447929d242233a6a
-img  SHA-256: 4c4f523bd4369b5d13b2be69b87aa183075d9871cfdb7ae185521028dd7365ac
+zip  SHA-256: 90eb247e52b61701389ebe0af67521ccce1411aa012e13b60706b626b1913b1b
+img  SHA-256: 3e23984487848ef98f8ba1f1aaa724434d79cd005333c034bc34a9ffb4019ff8
 ```
 
-（img 在 zip 内，9.27 GB，名为 `lineage-23.2-kodama-4sku-20261129.img`；解压后可 `sha256sum -c lineage-23.2-kodama-4sku-20261129.img.sha256` 校验。）
+（img 在 zip 内，11.76 GB，名为 `lineage-23.2-kodama-4sku-20261201.img`；该 img 的 `.sha256` 也在 Release 里单独提供，可 `sha256sum -c` 校验。）
 
 ## 刷机方法
 
@@ -69,7 +69,7 @@ img  SHA-256: 4c4f523bd4369b5d13b2be69b87aa183075d9871cfdb7ae185521028dd7365ac
 2. 用 **Rufus（选 DD 模式）** 或 **BalenaEtcher** 直接写 zip，无需解压。
 3. 平板进**开发者模式**：关机后同时按住**电源 + 音量加 + 音量减**约 10 秒，进入恢复界面按 **Ctrl+D**（首次开启会清除本机数据）。
 4. 插卡开机，在开发者屏幕按 **Ctrl+U** 从卡启动 Android。
-5. 完成首次设置向导后，打开 **Install to eMMC** 应用，选 **Android only**（仅 Android），等待安装完成（不会自动重启）。
+5. 完成首次设置向导后，打开 **Install to eMMC**：先点 **触摸方向校准**，按你设备的面板选好角度（自动 / 0° / 90° / 180° / 270°，界面内可试触），再选 **Android only**（仅 Android），等待安装完成（不会自动重启）。
 6. 拔掉卡，重新开机，即从内部 eMMC 进入系统。
 
 > **不要**把 U 盘镜像直接 `dd` 到 eMMC（两者分区表不同）。「Android only」会清空 eMMC 原有数据。
@@ -89,6 +89,7 @@ img  SHA-256: 4c4f523bd4369b5d13b2be69b87aa183075d9871cfdb7ae185521028dd7365ac
 | 亮度调节 | ✅ |
 | U 盘启动（Ctrl+U） | ✅ |
 | eMMC 安装（Install to eMMC） | ✅ |
+| 触摸方向选择（安装器内，刷 eMMC 前） | ✅（自动 / 0° / 90° / 180° / 270°） |
 | 无线调试（跨重启自恢复） | ✅ |
 | U 盘 / USB 大容量存储（C 口） | ✅（自动挂载） |
 
