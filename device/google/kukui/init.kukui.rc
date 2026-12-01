@@ -89,6 +89,7 @@ on post-fs-data
     mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
     mkdir /data/vendor/wifi/hostapd 0770 wifi wifi
     mkdir /data/vendor/wifi/hostapd/sockets 0770 wifi wifi
+    exec u:r:su:s0 -- /system/bin/sh /vendor/bin/kukui-touch-init.sh
     start kukui-usb-suspend
 
 on property:sys.boot_completed=1

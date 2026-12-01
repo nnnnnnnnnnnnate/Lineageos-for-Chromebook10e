@@ -7,6 +7,7 @@ set -u
 PAYLOAD=""
 STATUS_DIR=""
 DISK_SECTORS=0
+TOUCH_CONF="/data/system/kukui_touch_orientation"
 # Comma-separated step codes of the running install. The app can list them.
 STEPS=""
 
@@ -550,6 +551,53 @@ verify_super() {
     rm -f "$out"
 }
 
+set_touch_orientation() {
+    local orient="$1" req_id="$2"
+    case "$orient" in
+        auto)
+            rm -f "$TOUCH_CONF"
+            setprop persist.sys.kukui.touch.orientation ""
+            log "touch orientation reset to auto"
+            write_status "state=touch_done" "orientation=auto" "req_id=$req_id"
+            ;;
+        ORIENTATION_0|ORIENTATION_90|ORIENTATION_180|ORIENTATION_270)
+            mkdir -p /data/system
+            printf '%s\n' "$orient" > "$TOUCH_CONF"
+            chmod 0644 "$TOUCH_CONF"
+            restorecon "$TOUCH_CONF" 2>/dev/null || true
+            setprop persist.sys.kukui.touch.orientation "$orient"
+            log "touch orientation set to $orient"
+            write_status "state=touch_done" "orientation=$orient" "req_id=$req_id"
+            ;;
+        *)
+            fail bad_touch_orientation "orientation=$orient"
+            ;;
+    esac
+}
+
+copy_touch_config_to_emmc() {
+    local dev="$1" mnt="/mnt/kukui-emmc-data" val
+    [ -f "$TOUCH_CONF" ] || return 0
+    val=$(tr -d ' \t\r\n' < "$TOUCH_CONF")
+    case "$val" in
+        ORIENTATION_0|ORIENTATION_90|ORIENTATION_180|ORIENTATION_270) ;;
+        *) return 0 ;;
+    esac
+    mkdir -p "$mnt"
+    if mount -t f2fs "$dev" "$mnt"; then
+        mkdir -p "$mnt/system"
+        chmod 0775 "$mnt/system" 2>/dev/null || true
+        printf '%s\n' "$val" > "$mnt/system/kukui_touch_orientation"
+        chmod 0644 "$mnt/system/kukui_touch_orientation"
+        chown 1000:1000 "$mnt/system" "$mnt/system/kukui_touch_orientation" 2>/dev/null || true
+        sync
+        umount "$mnt" || true
+        log "copied touch orientation $val to $dev"
+    else
+        log "warn: could not mount $dev to copy touch orientation"
+    fi
+}
+
 install_android_only() {
     local src_hash got
     check_android_kpart
@@ -586,6 +634,7 @@ install_android_only() {
     dd if=/dev/zero of=/dev/block/mmcblk0p5 bs=1048576 count=4 conv=fsync status=none || true
     make_f2fs -f -g android -O encrypt,extra_attr,project_quota,quota,compression /dev/block/mmcblk0p6 || \
         fail format_userdata_failed
+    copy_touch_config_to_emmc /dev/block/mmcblk0p6
     set_kernel_attr_full 1
     sync
     write_status "state=ready_reboot" "percent=100" "code=ready_android"
@@ -705,6 +754,7 @@ install_dual() {
     dd if=/dev/zero of=/dev/block/mmcblk0p9 bs=1048576 count=4 conv=fsync status=none || true
     make_f2fs -f -g android -O encrypt,extra_attr,project_quota,quota,compression /dev/block/mmcblk0p10 || \
         fail format_userdata_failed
+    copy_touch_config_to_emmc /dev/block/mmcblk0p10
     write_status "state=running" "percent=96" "code=switching_boot"
     set_kernel_attr_full 4
     set_kernel_attr_low 1
@@ -803,6 +853,7 @@ install_update() {
     fi
     android_now=$(attr_flags "$ANDROID_PART")
     [ "$android_now" = "$ANDROID_ATTR" ] || fail android_attr_changed
+    copy_touch_config_to_emmc "/dev/block/$DATA_PART"
     sync
     if [ "$UPDATE_LAYOUT" = dual ]; then
         write_status "state=ready_reboot" "percent=100" "code=ready_update"
@@ -812,14 +863,20 @@ install_update() {
 }
 
 handle() {
-    local dir="$1" op mode confirm resume ec action
+    local dir="$1" op mode confirm resume ec action orient req_id
     STATUS_DIR=$dir
     op=$(sed -n 's/^op=//p' "$dir/request" | head -n 1)
     mode=$(sed -n 's/^mode=//p' "$dir/request" | head -n 1)
     confirm=$(sed -n 's/^confirm=//p' "$dir/request" | head -n 1)
     REQUEST_GIB=$(sed -n 's/^root_gib=//p' "$dir/request" | head -n 1)
+    orient=$(sed -n 's/^orientation=//p' "$dir/request" | head -n 1)
+    req_id=$(sed -n 's/^req_id=//p' "$dir/request" | head -n 1)
     mv "$dir/request" "$dir/request.done"
     : > "$dir/log"
+    if [ "$op" = set_touch ]; then
+        set_touch_orientation "$orient" "$req_id"
+        return 0
+    fi
     require_identity
     mount_payload
     case "$op" in
@@ -921,5 +978,5 @@ while true; do
             ( handle "$dir" ) || true
         fi
     done
-    sleep 1
+    sleep 0.25
 done

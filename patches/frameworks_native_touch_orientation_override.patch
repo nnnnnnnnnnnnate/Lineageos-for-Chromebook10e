@@ -1,0 +1,61 @@
+diff --git a/services/inputflinger/reader/mapper/TouchInputMapper.cpp b/services/inputflinger/reader/mapper/TouchInputMapper.cpp
+index a6dea4efc7..4dbf79151a 100644
+--- a/services/inputflinger/reader/mapper/TouchInputMapper.cpp
++++ b/services/inputflinger/reader/mapper/TouchInputMapper.cpp
+@@ -33,6 +33,7 @@
+ #include <math.h>
+ 
+ #include <android-base/logging.h>
++#include <android-base/properties.h>
+ #include <android-base/stringprintf.h>
+ #include <android/input.h>
+ #include <com_android_input_flags.h>
+@@ -63,6 +64,14 @@ namespace input_flags = com::android::input::flags;
+ // data.
+ static constexpr nsecs_t STYLUS_DATA_LATENCY = ms2ns(10);
+ 
++static std::optional<ui::Rotation> parseTouchOrientationOverride(const std::string& val) {
++    if (val == "ORIENTATION_0") return ui::ROTATION_0;
++    if (val == "ORIENTATION_90") return ui::ROTATION_90;
++    if (val == "ORIENTATION_180") return ui::ROTATION_180;
++    if (val == "ORIENTATION_270") return ui::ROTATION_270;
++    return std::nullopt;
++}
++
+ // --- Static Definitions ---
+ 
+ static const DisplayViewport kUninitializedViewport;
+@@ -310,6 +319,16 @@ std::list<NotifyArgs> TouchInputMapper::reconfigure(nsecs_t when,
+         updateAffineTransformation();
+     }
+ 
++    if (changes.test(InputReaderConfiguration::Change::DISPLAY_INFO) &&
++        !changes.test(InputReaderConfiguration::Change::DEVICE_TYPE)) {
++        const Parameters updatedParameters = computeParameters(getDeviceContext());
++        if (updatedParameters.orientation != mParameters.orientation) {
++            mParameters = updatedParameters;
++            mViewport = kUninitializedViewport;
++            mOrientedRanges.clear();
++        }
++    }
++
+     using namespace ftl::flag_operators;
+     bool resetNeeded = false;
+     if (!changes.any() ||
+@@ -379,6 +398,16 @@ TouchInputMapper::Parameters TouchInputMapper::computeParameters(
+         }
+     }
+ 
++    if (parameters.deviceType == Parameters::DeviceType::TOUCH_SCREEN &&
++        !deviceContext.isExternal()) {
++        const std::string overrideStr =
++                android::base::GetProperty("persist.sys.kukui.touch.orientation", "");
++        if (auto overrideOrient = parseTouchOrientationOverride(overrideStr);
++            overrideOrient.has_value()) {
++            parameters.orientation = *overrideOrient;
++        }
++    }
++
+     parameters.associatedDisplayIsExternal = false;
+     if (parameters.deviceType == Parameters::DeviceType::TOUCH_SCREEN) {
+         parameters.associatedDisplayIsExternal = deviceContext.isExternal();

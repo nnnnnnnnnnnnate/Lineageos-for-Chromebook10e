@@ -1,5 +1,6 @@
 package org.lineageos.kukuiinstaller;
 
+import android.content.Intent;
 import android.graphics.Insets;
 import android.os.Bundle;
 import android.os.Handler;
@@ -31,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView detail;
     private TextInputLayout rootSizeLayout;
     private TextInputEditText rootSize;
+    private MaterialButton touchOrientation;
     private MaterialButton androidOnly;
     private MaterialButton checkAndroid;
     private MaterialButton dual;
@@ -69,6 +71,7 @@ public class MainActivity extends AppCompatActivity {
             return WindowInsets.CONSUMED;
         });
         body = findViewById(R.id.body);
+        touchOrientation = findViewById(R.id.touch_orientation);
         detail = findViewById(R.id.detail);
         rootSizeLayout = findViewById(R.id.root_size_layout);
         rootSize = findViewById(R.id.root_size);
@@ -82,6 +85,8 @@ public class MainActivity extends AppCompatActivity {
         install = findViewById(R.id.install);
         cancel = findViewById(R.id.cancel);
         logView = findViewById(R.id.log);
+        touchOrientation.setOnClickListener(v ->
+                startActivity(new Intent(this, TouchOrientationActivity.class)));
         androidOnly.setOnClickListener(v -> ask("android"));
         checkAndroid.setOnClickListener(v -> dry("android"));
         dual.setOnClickListener(v -> ask("dual"));
@@ -105,6 +110,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showChoices() {
+        touchOrientation.setVisibility(TouchBootReceiver.isUsbBoot() ? View.VISIBLE : View.GONE);
         detail.setVisibility(View.GONE);
         rootSizeLayout.setVisibility(View.GONE);
         calculate.setVisibility(View.GONE);
@@ -121,6 +127,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showWorking(String message) {
+        touchOrientation.setVisibility(View.GONE);
         androidOnly.setVisibility(View.GONE);
         checkAndroid.setVisibility(View.GONE);
         dual.setVisibility(View.GONE);
@@ -195,6 +202,7 @@ public class MainActivity extends AppCompatActivity {
         calculate.setEnabled(identityOk);
         install.setEnabled(identityOk);
         cancel.setEnabled(true);
+        touchOrientation.setVisibility(TouchBootReceiver.isUsbBoot() ? View.VISIBLE : View.GONE);
     }
 
     private void ask(String mode) {
@@ -218,6 +226,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void showAndroidConfirm(String status) {
         showChoices();
+        touchOrientation.setVisibility(View.GONE);
         body.setText(R.string.title);
         androidOnly.setVisibility(View.GONE);
         checkAndroid.setVisibility(View.GONE);
@@ -234,6 +243,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void showUpdateConfirm(String status) {
         showChoices();
+        touchOrientation.setVisibility(View.GONE);
         body.setText(R.string.title_update);
         androidOnly.setVisibility(View.GONE);
         checkAndroid.setVisibility(View.GONE);
@@ -253,6 +263,7 @@ public class MainActivity extends AppCompatActivity {
         String root = value(status, "root_gib");
         probedGib = root;
         showChoices();
+        touchOrientation.setVisibility(View.GONE);
         body.setText(R.string.title);
         androidOnly.setVisibility(View.GONE);
         checkAndroid.setVisibility(View.GONE);

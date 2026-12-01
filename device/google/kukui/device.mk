@@ -92,6 +92,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/kukui-ids.sh:$(TARGET_COPY_OUT_VENDOR)/bin/kukui-ids.sh \
     $(LOCAL_PATH)/kukui-wifi-reprobe.sh:$(TARGET_COPY_OUT_VENDOR)/bin/kukui-wifi-reprobe.sh \
     $(LOCAL_PATH)/kukui-ntp-setup.sh:$(TARGET_COPY_OUT_VENDOR)/bin/kukui-ntp-setup.sh \
+    $(LOCAL_PATH)/kukui-touch-init.sh:$(TARGET_COPY_OUT_VENDOR)/bin/kukui-touch-init.sh \
     $(LOCAL_PATH)/ueventd.kukui.rc:$(TARGET_COPY_OUT_RAMDISK)/ueventd.kukui.rc \
     $(LOCAL_PATH)/ueventd.kukui.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.kukui.rc \
     $(LOCAL_PATH)/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \

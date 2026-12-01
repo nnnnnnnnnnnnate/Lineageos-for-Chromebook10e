@@ -246,6 +246,9 @@ if [[ $REVERSE -eq 1 ]]; then
     reverse_or_skip "${LINEAGE_ROOT}/frameworks/av" \
         "${REPO_ROOT}/patches/frameworks_av_ccodec_flush_input.patch" \
         "codec2 flush returns input slots"
+    reverse_or_skip "${LINEAGE_ROOT}/frameworks/native" \
+        "${REPO_ROOT}/patches/frameworks_native_touch_orientation_override.patch" \
+        "touch orientation override property"
     exit 0
 fi
 
@@ -279,6 +282,9 @@ apply_or_skip "${LINEAGE_ROOT}/frameworks/base" \
 apply_or_skip "${LINEAGE_ROOT}/frameworks/base" \
     "${REPO_ROOT}/patches/frameworks_base_adbwifi_boot_persist.patch" \
     "wireless debugging survives reboot on slow Wi-Fi association"
+apply_or_skip "${LINEAGE_ROOT}/frameworks/native" \
+    "${REPO_ROOT}/patches/frameworks_native_touch_orientation_override.patch" \
+    "touch orientation override property"
 apply_or_skip "${LINEAGE_ROOT}/device/mainline/common" \
     "${REPO_ROOT}/patches/device_mainline_common_mesa_board_mk.patch" \
     "mesa 25 board.mk"

@@ -135,4 +135,23 @@
     <string name="code_dry_update">更新可以执行。父设备：%1$s。不格式化 userdata。</string>
     <string name="code_confirm_update_android">父设备：%1$s。eMMC 上是仅安装 Android 的分区布局。将写入分区：super、pmOS_kernel（Android 内核槽）。不格式化 userdata。不改分区表，不改启动优先级，metadata 不动。</string>
     <string name="code_dry_update_android">更新可以执行。父设备：%1$s。eMMC 上是仅安装 Android 的分区布局：写入 super 和 pmOS_kernel。不格式化 userdata。</string>
+
+    <string name="touch_open_button">触摸方向校准（U 盘 / 刷机前设置）</string>
+    <string name="touch_title">触摸方向设置</string>
+    <string name="touch_subtitle">当前运行在 U 盘系统，可在刷入 eMMC 前先选好匹配你屏幕硬件的触摸方向；确认后的方向会在刷入 eMMC 时自动继承。\n提示：也可用 音量- 切换角度，音量+ 确认。</string>
+    <string name="touch_current">当前设置：%1$s</string>
+    <string name="touch_opt_auto">自动（使用固件 IDC 默认）</string>
+    <string name="touch_opt_0">0°（ORIENTATION_0）</string>
+    <string name="touch_opt_90">90°（ORIENTATION_90）</string>
+    <string name="touch_opt_180">180°（ORIENTATION_180）</string>
+    <string name="touch_opt_270">270°（ORIENTATION_270）</string>
+    <string name="touch_test_hint">在此区域内点击或滑动，检查指尖与红点是否一致</string>
+    <string name="touch_skip">保持当前并关闭</string>
+    <string name="touch_applying">正在应用 %1$s…</string>
+    <string name="touch_confirm_title">是否保留新的触摸方向？</string>
+    <string name="touch_confirm_message">已切换到 %1$s，请立即点击屏幕确认方向是否正确。\n\n若 %2$d 秒内未确认，将自动恢复上一个方向。</string>
+    <string name="touch_confirm_keep">保留</string>
+    <string name="touch_confirm_revert">恢复</string>
+    <string name="touch_reverted">已恢复为 %1$s。</string>
+    <string name="touch_kept">已保存 %1$s（刷入 eMMC 时会自动继承）。</string>
 </resources>
