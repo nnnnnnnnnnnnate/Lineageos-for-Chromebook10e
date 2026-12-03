@@ -1,4 +1,4 @@
-# Kodama LineageOS 23.2 (Android 16)
+# Kodama LineageOS 23.2 (Android 16)for lenovo chromebook 10e
 
 给 **Google Kodama sku16**（与 Lenovo IdeaPad Duet 同款，MediaTek MT8183 平台）做的 **LineageOS 23.2 / Android 16** 移植，带一个可用的「Install to eMMC」安装器：写盘 → Ctrl+U 启动 → 一键装进内部 eMMC。
 
