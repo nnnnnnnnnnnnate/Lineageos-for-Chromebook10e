@@ -1,4 +1,4 @@
-# Kodama LineageOS 23.2 (Android 16)for lenovo chromebook 10e
+# Lineageos for Chromebook10e
 
 给 **Google Kodama sku16**（与 Lenovo IdeaPad Duet 同款，MediaTek MT8183 平台）做的 **LineageOS 23.2 / Android 16** 移植，带一个可用的「Install to eMMC」安装器：写盘 → Ctrl+U 启动 → 一键装进内部 eMMC。
 
@@ -92,6 +92,23 @@ img  SHA-256: 3e23984487848ef98f8ba1f1aaa724434d79cd005333c034bc34a9ffb4019ff8
 | 触摸方向选择（安装器内，刷 eMMC 前） | ✅（自动 / 0° / 90° / 180° / 270°） |
 | 无线调试（跨重启自恢复） | ✅ |
 | U 盘 / USB 大容量存储（C 口） | ✅（自动挂载） |
+
+## 截图
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/01-lockscreen.png" width="360"></td>
+    <td><img src="docs/screenshots/02-settings.png" width="360"></td>
+    <td><img src="docs/screenshots/03-settings-display.png" width="360"></td>
+    <td><img src="docs/screenshots/04-install-to-emmc.png" width="360"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/05-system-ui.png" width="360"></td>
+    <td><img src="docs/screenshots/06-system-ui-compact.png" width="360"></td>
+    <td><img src="docs/screenshots/07-settings-system.png" width="360"></td>
+    <td><img src="docs/screenshots/08-settings-about.png" width="360"></td>
+  </tr>
+</table>
 
 ## 已知限制
 
