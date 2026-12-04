@@ -52,7 +52,7 @@
 
 ## 下载
 
-从 GitHub Release **[`kodama-20261201`](https://github.com/nnnnnnnnnnnnate/kodama-lineageos/releases/tag/kodama-20261201)** 下载 **`lineage-23.2-kodama-4sku-20261201.zip`**（约 1.05 GB，内含完整刷机镜像与校验文件）。
+从 GitHub Release **[`kodama-20261201`](https://github.com/nnnnnnnnnnnnate/Lineageos-for-Chromebook10e/releases/tag/kodama-20261201)** 下载 **`lineage-23.2-kodama-4sku-20261201.zip`**（约 1.05 GB，内含完整刷机镜像与校验文件）。
 
 校验值：
 
@@ -122,7 +122,7 @@ img  SHA-256: 3e23984487848ef98f8ba1f1aaa724434d79cd005333c034bc34a9ffb4019ff8
 | SELinux | permissive 模式 |
 | 其他 Kodama SKU | ⚠️ 未逐一验证 |
 
-> 端侧功能其余均正常，但仍需要更多真机验证。遇到问题请[开 issue](https://github.com/nnnnnnnnnnnnate/kodama-lineageos/issues)，附上机型 SKU、刷机方式（U 盘 / eMMC）与复现步骤。
+> 端侧功能其余均正常，但仍需要更多真机验证。遇到问题请[开 issue](https://github.com/nnnnnnnnnnnnate/Lineageos-for-Chromebook10e/issues)，附上机型 SKU、刷机方式（U 盘 / eMMC）与复现步骤。
 
 ## 无线调试 / 传文件
 
